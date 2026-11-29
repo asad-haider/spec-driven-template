@@ -34,9 +34,10 @@ coverage/
 /data/
 
 # .claude/skills holds links/junctions into the canonical store .agents/skills (committed).
-# Windows junctions cannot be committed as links; recreate with scripts/sync-agent-skills.(sh|ps1).
-# The trailing slash matches directories only, so README.md stays tracked.
-/.claude/skills/*/
+# Links are not committed (Windows junctions cannot be; a committed POSIX symlink breaks on Windows);
+# recreate them with scripts/sync-agent-skills.(sh|ps1) after a clone. Keep the folder's README tracked.
+/.claude/skills/*
+!/.claude/skills/README.md
 
 # --- Superpowers / throwaway working docs ---
 # Tracked spec/plan docs live under docs/ per project; throwaway plans are ignored.
