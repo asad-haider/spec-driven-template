@@ -10,7 +10,7 @@ SKILL_MAX_LINES=500
 RULE_MAX_LINES=140
 DESC_MAX_CHARS=1536
 # Domain terms from the template's origin project — must never leak into the generic template.
-DOMAIN_RE='fashion|retailer|scrap(e|ing)|\bprice\b|observation|catalogue'
+DOMAIN_RE='fashion|retailer|scrap(e|ing)|\bprice\b|observation|\boffer\b|catalogue'
 
 fail=0
 report() { echo "FAIL: $1"; fail=1; }

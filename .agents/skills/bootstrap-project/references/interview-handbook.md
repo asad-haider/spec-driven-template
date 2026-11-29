@@ -10,7 +10,7 @@ read aloud.
 - **Pair every question with a recommendation** — your best guess at the answer and a one-line why, so the
   human can correct rather than start from blank.
 - **Get them describing first.** Until you know WHY they want it, ask open questions with no menu attached.
-  Once you know why, offer concrete named options with trade-offs.
+  Once you know why, present concrete named options with trade-offs.
 - **Plain language**, pitched just above the human's. Match their vocabulary; no process jargon.
 
 ## Ground to cover (territory, not order)
