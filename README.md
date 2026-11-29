@@ -7,16 +7,33 @@ to fit, and then runs a disciplined per-slice build loop. Works across Claude Co
 ## Quick start
 
 ```bash
-# 1. Clone this template into your new project's directory, then:
-bash scripts/sync-agent-skills.sh        # recreate the .claude/skills links (one time, after clone)
-
-# 2. In your agent, run the skills in order:
-#    /bootstrap-project        → interview, research, decide stack (ADR-0001), scaffold, seed docs + backlog
-#    /setup-best-practices      → research the stack, generate enforced rules + lint/type/test config
-#
-# 3. Then, per slice, loop:
-#    start-workstream → write-spec (if none) → implement-slice → verify-slice → sync-living-docs → commit
+# 1. Get the template into your new project's directory, with a FRESH git history
+#    (you don't want this template's commit history in your project):
+git clone https://your-host/spec-driven-template my-project   # or: cp -R spec-driven-template my-project
+cd my-project
+rm -rf .git && git init          # start your project's own history
+bash scripts/sync-agent-skills.sh   # recreate the .claude/skills links (one time, after clone)
 ```
+
+Then open the project in your agent (Claude Code, Codex, or OpenCode) and run the skills **by typing the
+slash command** (or asking the agent to use the skill by name):
+
+```
+/bootstrap-project       # Phase-gated: interviews you, researches + decides the stack (writes ADR-0001),
+                         # scaffolds to fit the project's size, seeds vision + backlog. Approve each phase.
+
+/setup-best-practices    # Researches your locked stack, generates enforced <stack>-standards.md rules
+                         # + runnable lint/type/test config. Approve each rule file.
+```
+
+After that, build one slice at a time — each in a fresh session keeps context small and cheap:
+
+```
+start-workstream  →  write-spec (if the slice has none)  →  implement-slice
+                  →  verify-slice  →  sync-living-docs  →  commit
+```
+
+New here? Read [`docs/TEMPLATE_GUIDE.md`](./docs/TEMPLATE_GUIDE.md) first — it explains each step and why.
 
 ## What you get
 
