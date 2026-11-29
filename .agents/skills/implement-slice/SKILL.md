@@ -28,12 +28,15 @@ No blocker → proceed; don't ask approval for every edit.
 ## 3. Plan the tests FIRST (anti-sprawl)
 
 Before writing code or tests, list the slice's named behaviours (happy + named edges + failures + idempotency).
-For each, locate the feature's existing tests and classify it:
+Collapse any that share a code path and differ only by input value into ONE parameterised behaviour
+(testing-standards TST-023/024) — "id=1 vs id=999" or "null vs empty" is one behaviour, not several. For each
+remaining behaviour, locate the feature's existing tests and classify it:
 - **already covered** → extend/adjust the existing test, do not add a parallel one;
-- **new behaviour** → write exactly one new test.
+- **same path, new data** → parameterise the existing test with the new input;
+- **new code path** (branch / state transition / error type / access rule) → write exactly one new test.
 
-Slow (integration/e2e) behaviour folds into the existing journey, never a new per-slice journey. This plan is
-the budget — one test per behaviour (testing-standards TST-001/020/030).
+State this classification explicitly before writing. Slow (integration/e2e) behaviour folds into the existing
+journey, never a new per-slice journey. This plan is the budget — one test per behaviour (TST-001/020/030).
 
 ## 4. Implement — in scope only
 

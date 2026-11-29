@@ -29,6 +29,11 @@ many shallow ones. Enforced in `implement-slice` (plan) and `verify-slice` (gate
 - [TST-021] MUST NOT add a parallel test file/suite that re-covers a behaviour an existing suite already owns.
 - [TST-022] MUST share code, not coverage: reuse fixtures/builders across tests; never copy a scenario to get
   a variant — parameterise or extend.
+- [TST-023] MUST decide same-vs-new by whether the CODE PATH differs, not the input value. Same path, different
+  data → one parameterised test (e.g. list with 0/1/100 items; id=1 vs id=999). Different path — a new branch,
+  state transition, error type, or access rule → one new test. "Different id" alone is NOT a new behaviour.
+- [TST-024] MUST group a family of input variations (null, empty, whitespace, too-long, bad-encoding) into ONE
+  edge-case test with parameterised inputs — never one test per variation.
 
 ## Slow tests: consolidate by journey (TST-SLOW)
 

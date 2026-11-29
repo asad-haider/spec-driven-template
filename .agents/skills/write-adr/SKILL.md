@@ -14,6 +14,11 @@ Write one only if the decision is architectural AND has multiple plausible optio
 it affects interfaces/data/deployment/security/operations. A trivial, easily-reversed detail does NOT get an
 ADR (that causes ADR rot) — it belongs in a spec or the code.
 
+**ADR-0001 (the technology stack) is special:** it anchors every later decision and `setup-best-practices`
+reads it to generate all stack rules. Once Accepted it is immutable — NEVER edit an accepted ADR-0001; a stack
+change gets a new superseding ADR explaining what changes and why. After writing ADR-0001, run
+`/setup-best-practices` next.
+
 ## 2. Pick the next number
 
 Read `docs/decisions/adr/README.md`. The next ID = the highest existing ADR number + 1, zero-padded to four

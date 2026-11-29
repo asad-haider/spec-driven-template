@@ -14,6 +14,13 @@ library/stack/best-practice question from training data alone — it goes stale.
 If none is available, say so plainly and proceed with clearly-labelled best-effort from general knowledge —
 never present a guess as a verified current fact.
 
+## If every tool is unavailable
+
+1. State plainly which tools you tried and that each was absent.
+2. Head the findings note and any generated rule with: "Unverified — no research tool available; best-effort
+   from training data. Verify against current tool/library versions before relying on it."
+3. Ask the human to review before the rules are accepted. Do not silently present training-data recall as current.
+
 ## Rules
 
 - **State which tool you used** and that research happened. Write findings to a dated note under

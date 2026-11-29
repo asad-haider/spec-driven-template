@@ -41,8 +41,14 @@ make a mistake it would otherwise avoid, delete it.
 
 ## 5. Self-check
 
-Re-read each file you edited, top to bottom. Does any part read like a log of what changed? If so, rewrite it
-present-tense or delete it. Confirm no fact now lives in two places.
+Re-read each file you edited. Rewrite or delete any line where ANY of these is true (all are changelog tells):
+- it contains a date, or a spec/ticket ID used as a log entry;
+- it starts with "added", "now", "changed", "fixed", "updated", or "removed" describing a change;
+- it reads "here's what happened" instead of "here's how it works";
+- the same fact now lives in two files (violates AMD-021).
+
+Example — BAD: "The API now returns 200 for an invalid email (changed from 400)." → GOOD: "The API returns
+200 for an invalid email." Confirm no fact lives in two places.
 
 ## Red flags
 

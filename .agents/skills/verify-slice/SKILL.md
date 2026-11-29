@@ -28,6 +28,10 @@ silently skipped, never assumed.
 Enumerate the slice's named behaviours (happy + named edges + failures + idempotency). Then:
 - **Traceability:** every test maps to exactly one named behaviour, and every named behaviour has a test.
   A test with no named behaviour → flag for deletion. An uncovered behaviour → a gap.
+- **Over-granularity:** classify the behaviours — are any two the SAME code path with different input values
+  (null/empty/whitespace; id=1 vs id=999; 0 vs 100 items)? If so, they are one behaviour: merge their tests
+  into one parameterised test (testing-standards TST-023/024, spec-standards AC-007). Only a different branch,
+  state transition, error type, or access rule earns a separate test.
 - **Anti-sprawl:** a new test whose purpose duplicates an existing test's → should have extended it; flag for
   merge. An integration/e2e test re-exercising a journey already covered → should have folded in; flag.
 - Confirm no banned shallow patterns (testing-standards TST-010/011).

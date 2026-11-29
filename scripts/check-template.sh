@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 SKILL_MAX_LINES=500
-RULE_MAX_LINES=140
+RULE_MAX_LINES=140  # design target ~120; 20-line buffer for edge cases
 DESC_MAX_CHARS=1536
 # Domain terms from the template's origin project — must never leak into the generic template.
 DOMAIN_RE='fashion|retailer|scrap(e|ing)|\bprice\b|observation|\boffer\b|catalogue'
@@ -30,9 +30,15 @@ for rule in .claude/rules/*.md; do
   [ "$lines" -le "$RULE_MAX_LINES" ] || report "$rule is $lines lines (> $RULE_MAX_LINES)"
 done
 
-# Domain leak over skills, rules, and root docs — example lines are allowed to mention anything.
-leak=$(grep -rInE "$DOMAIN_RE" .agents/skills .claude/rules AGENTS.md CLAUDE.md GLOSSARY.md README.md docs \
-  2>/dev/null | grep -viE 'example|e\.g\.' || true)
+# Domain leak over tracked skills/rules/docs — gitignored working files (e.g. docs/superpowers/) are
+# never scanned, so the template's own design notes can't trip the check. Example lines may mention anything.
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  scan_files=$(git ls-files -- .agents/skills .claude/rules AGENTS.md CLAUDE.md GLOSSARY.md README.md docs)
+else
+  scan_files=$(find .agents/skills .claude/rules AGENTS.md CLAUDE.md GLOSSARY.md README.md docs -type f 2>/dev/null)
+fi
+leak=$(printf '%s\n' "$scan_files" | grep -v '^$' | tr '\n' '\0' \
+  | xargs -0 grep -InE "$DOMAIN_RE" 2>/dev/null | grep -viE 'example|e\.g\.' || true)
 [ -z "$leak" ] || report "domain leak:
 $leak"
 
