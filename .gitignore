@@ -44,3 +44,5 @@ coverage/
 PLAN.md
 plan.md
 /.superpowers/
+# This template's own design + build plan — kept for context, never committed.
+/docs/superpowers/
