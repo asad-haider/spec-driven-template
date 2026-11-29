@@ -1,0 +1,8 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Skills under .claude/skills and .agents/skills are discovered automatically
+  // (project-compatibility sources), so only the rules need explicit wiring here.
+  /* .claude/rules/*.md loads as ambient instructions alongside AGENTS.md, after it.
+     New rule files matching the glob are picked up on the next config change (/reload). */
+  "instructions": [".claude/rules/*.md"]
+}
