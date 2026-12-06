@@ -19,8 +19,12 @@ Then open the project in your agent (Claude Code, Codex, or OpenCode) and run th
 slash command** (or asking the agent to use the skill by name):
 
 ```
-/bootstrap-project       # Phase-gated: interviews you, researches + decides the stack (writes ADR-0001),
-                         # scaffolds to fit the project's size, seeds vision + backlog. Approve each phase.
+/bootstrap-project       # New idea, empty repo. Phase-gated: interviews you, researches + decides the stack
+                         # (writes ADR-0001), scaffolds to fit, seeds vision + backlog. Approve each phase.
+
+/adopt-existing-project  # Existing codebase, no spec-driven setup yet. Phase-gated: read-only surveys the code,
+                         # confirms the profile, derives baseline docs + ADR-0001 from evidence, seeds a thin
+                         # backlog for NEW work only (no retro-specs). Approve each phase.
 
 /setup-best-practices    # Researches your locked stack, generates enforced <stack>-standards.md rules
                          # + runnable lint/type/test config. Approve each rule file.
@@ -29,15 +33,15 @@ slash command** (or asking the agent to use the skill by name):
 After that, build one slice at a time — each in a fresh session keeps context small and cheap:
 
 ```
-start-workstream  →  write-spec (if the slice has none)  →  implement-slice
-                  →  verify-slice  →  sync-living-docs  →  commit
+discover-feature  →  start-workstream  →  write-spec (if the slice has none)  →  implement-slice
+(new feature idea)                      →  verify-slice  →  sync-living-docs  →  commit
 ```
 
 New here? Read [`docs/TEMPLATE_GUIDE.md`](./docs/TEMPLATE_GUIDE.md) first — it explains each step and why.
 
 ## What you get
 
-- **Eight skills** (`.agents/skills/`) that force agents to read, cross-check, and verify against your docs.
+- **Ten skills** (`.agents/skills/`) that force agents to read, cross-check, and verify against your docs.
 - **Enforced standards** (`.claude/rules/`): an anti-slop code standard (minimal comments, small files, no
   duplication, extract-to-shared), a test-discipline clamp (one test per behaviour; extend tests, don't pile
   on), and a definition of done. Per-stack standards are generated for your chosen stack, kept current.

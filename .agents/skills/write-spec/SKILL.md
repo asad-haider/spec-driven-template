@@ -40,6 +40,12 @@ tests (extend them) versus new (one new test each).
 End with a Verification commands block an agent can run so "all pass" = "done". Exact, runnable, no
 placeholders. If you cannot write it, you do not understand the slice — go back to step 1.
 
+## 5b. Brownfield extras (existing codebase only)
+
+If the slice changes an area that already has behaviour, also capture: the integration points it touches, the
+invariants that must NOT change in adjacent code (in Out of scope), and regression ACs asserting the existing
+behaviour still holds. These stop a new feature from silently breaking what already works.
+
 ## 6. Save & link
 
 - Single-app: `docs/specs/<ID>.md`. Multi-workstream: `docs/specs/<workstream>/<ID>.md`.

@@ -43,7 +43,9 @@ Each `apps/*` (multi-workstream only) has its own `AGENTS.md` that ADDS rules. O
 Repo skills enforce reading/verifying against the docs. Invoke the one that fits before acting:
 
 - **bootstrap-project** — once, in an empty clone: interview → research → stack + ADR-0001 → scaffold → seed docs.
+- **adopt-existing-project** — once, in a repo that already has code but no spec-driven setup: read-only survey → confirm profile → baseline docs + ADR-0001 from evidence → thin backlog for new work (no retro-specs).
 - **setup-best-practices** — after the stack is locked: research it, generate enforced `.claude/rules/<stack>-standards.md` + tooling.
+- **discover-feature** — a new feature/epic idea needs understanding + research before it has a backlog row: interview, research (web + codebase), pick an approach, route to backlog/ADR.
 - **start-workstream** — entering/resuming a workstream: orient in its docs, state the boundary.
 - **write-spec** — a backlog story needs a detailed spec (just-in-time).
 - **implement-slice** — before writing code for a slice.

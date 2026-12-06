@@ -11,7 +11,7 @@ professional, industry-standard bar by any capable model (Claude, GLM, DeepSeek,
 ## The lifecycle
 
 ```
-clone → sync-agent-skills → /bootstrap-project → /setup-best-practices → per-slice loop
+clone → sync-agent-skills → /bootstrap-project (or /adopt-existing-project) → /setup-best-practices → per-slice loop
 ```
 
 1. **bootstrap-project** (gated, once): interviews you one question at a time, researches the domain and
@@ -19,10 +19,15 @@ clone → sync-agent-skills → /bootstrap-project → /setup-best-practices →
    fills the glossary and guardrails, scaffolds to fit the project's size (a small idea does NOT get a heavy
    monorepo), and seeds the vision/requirements/roadmap/architecture docs + a first backlog. Each phase shows
    you its artifact and waits for approval before the next.
+   - **Already have a codebase?** Run **adopt-existing-project** instead (gated, once): it read-only surveys the
+     existing code, confirms the detected profile with you, derives the baseline docs + ADR-0001 from evidence,
+     and seeds a thin backlog for NEW work — it does NOT retro-spec what is already built. Then continue at
+     step 2.
 2. **setup-best-practices** (gated): for each element of the chosen stack, researches current best practice
    and generates an enforced `.claude/rules/<stack>-standards.md` (imperative `MUST`/`MUST NOT` directives,
    same shape as the built-in standards) plus runnable lint/type/test config. You approve each draft.
-3. **Per-slice loop**: `start-workstream` → `write-spec` (if the slice has none) → `implement-slice` →
+3. **Per-slice loop**: `start-workstream` → `discover-feature` (if a new feature idea has no backlog row yet) →
+   `write-spec` (if the slice has none) → `implement-slice` →
    `verify-slice` → `sync-living-docs` → commit. One slice per session keeps context small and cheap.
 
 ## The two disciplines this template is strict about
