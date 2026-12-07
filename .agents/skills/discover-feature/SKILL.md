@@ -45,7 +45,7 @@ Research both directions, then write ONE dated note to `docs/research/<feature>-
 ## Phase 4 — Explore approaches
 
 Present 2–3 approaches with trade-offs (see the handbook). The first must keep the existing architecture and
-make the smallest correct change; offer broader ones only when a real requirement justifies the cost. Lead with
+make the smallest correct change; propose broader ones only when a real requirement justifies the cost. Lead with
 your recommendation and why. Let the human choose. If the chosen approach carries a consequential decision
 (multiple plausible options, costly to reverse, affects interfaces/data/deployment/security), record it now with
 the `write-adr` skill. → Show the chosen approach (+ ADR if written), get approval.
