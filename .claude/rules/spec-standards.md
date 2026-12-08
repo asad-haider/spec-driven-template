@@ -23,11 +23,11 @@ Follow `docs/specs/SPEC_TEMPLATE.md` exactly.
   one behaviour (see AC-007), do not list each input value separately.
 - [AC-004] MUST NOT use vague adjectives ("correctly", "properly", "as expected") — say what correct looks like.
 - [AC-005] MUST keep one behaviour per AC; split anything with "and also".
+- [AC-006] MUST make ACs map 1:1 to the tests the behaviour budget allows (see testing-standards TST-001).
 - [AC-007] MUST NOT name trivial input variations as separate ACs when they exercise the same code path (null
   vs empty vs whitespace; id=1 vs id=999; unicode vs ascii). Group them into one AC covering the family
   ("rejects invalid input: null, empty, or whitespace") → one parameterised test. A new AC is justified only by
   a different code path: a new branch, state transition, error type, or access rule.
-- [AC-006] MUST make ACs map 1:1 to the tests the behaviour budget allows (see testing-standards TST-001).
 
 ## Verification (VER)
 

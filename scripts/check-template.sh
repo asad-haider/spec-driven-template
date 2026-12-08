@@ -19,7 +19,7 @@ for skill in .agents/skills/*/SKILL.md; do
   [ -e "$skill" ] || continue
   lines=$(wc -l < "$skill")
   [ "$lines" -le "$SKILL_MAX_LINES" ] || report "$skill is $lines lines (> $SKILL_MAX_LINES)"
-  desc=$(grep -m1 '^description:' "$skill" || true)
+  desc=$(grep -m1 '^description:' "$skill" | sed 's/^description:[[:space:]]*//' || true)
   # A missing description is allowed (name defaults from dir); only an over-long one fails.
   [ "${#desc}" -le "$DESC_MAX_CHARS" ] || report "$skill description is ${#desc} chars (> $DESC_MAX_CHARS)"
 done
@@ -42,11 +42,22 @@ leak=$(printf '%s\n' "$scan_files" | grep -v '^$' | tr '\n' '\0' \
 [ -z "$leak" ] || report "domain leak:
 $leak"
 
-for link in .claude/skills/*/; do
-  [ -e "$link" ] || continue
+linked_any=0
+for link in .claude/skills/*; do
+  [ -L "$link" ] || continue
+  linked_any=1
   name="$(basename "$link")"
-  [ -d ".agents/skills/$name" ] || report ".claude/skills/$name does not resolve to a store skill"
+  [ -e "$link" ] || report ".claude/skills/$name is a dangling link"
+  [ -d ".agents/skills/$name" ] || report ".claude/skills/$name has no matching store skill"
 done
+
+# A fresh clone has no links until sync-agent-skills runs; only check coverage once linking has happened.
+if [ "$linked_any" -eq 1 ]; then
+  for skill_dir in .agents/skills/*/; do
+    name="$(basename "$skill_dir")"
+    [ -L ".claude/skills/$name" ] || report ".agents/skills/$name has no .claude/skills link (run scripts/sync-agent-skills.sh)"
+  done
+fi
 
 if [ "$fail" -ne 0 ]; then
   echo "check-template: VIOLATIONS found"

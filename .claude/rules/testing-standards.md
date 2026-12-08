@@ -54,7 +54,8 @@ many shallow ones. Enforced in `implement-slice` (plan) and `verify-slice` (gate
 ## Contract tests (TST-CONTRACT)
 
 - [TST-050] Any code producing an inter-component record MUST have a test re-validating it against `packages/`
-  schemas. Any code consuming one MUST test rejection of a non-conformant record.
+  schemas. Any code consuming one MUST test rejection of a non-conformant record. These contract tests count
+  as named behaviours: list them in the spec's ACs.
 
 Optional adequacy check: a project MAY enable mutation testing (e.g. mutmut/Stryker) in its
 `<stack>-standards.md`; it is not a mandatory per-slice cost.

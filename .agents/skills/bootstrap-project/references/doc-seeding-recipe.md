@@ -27,8 +27,7 @@ needed to make design decisions. For multi-workstream, include the boundary tabl
 ## DATA_MODEL.md (`docs/architecture/`) — only if data-bearing
 
 The entity backbone and the relationships between entities, plus any invariants that keep the data honest. If
-the project holds/produces data with meaningful shapes, also note which invariants should become a
-`data-invariants` rule and which records need `packages/` schemas.
+the project holds/produces data with meaningful shapes, also note which records need `packages/` schemas.
 
 ## BACKLOG.md (`docs/backlog/`)
 
@@ -41,5 +40,5 @@ Already written in phase 3 (stack). Confirm its index row exists.
 
 ## Close
 
-Point the human at `/setup-best-practices` as the next step. Run `sync-living-docs` to confirm every seeded doc
+Point the human at `setup-best-practices` as the next step. Run `sync-living-docs` to confirm every seeded doc
 reads present-tense and nothing duplicates another.

@@ -22,7 +22,7 @@ Research current best practices + recommended tooling using the available tool l
 dated note `docs/research/<element>-practices.md`. Never fabricate.
 
 ### 2. Draft the rule file
-Draft `.claude/rules/<element>-standards.md` following
+Draft `.claude/rules/<stack>-standards.md` (one per stack element, e.g. `python-standards.md`) following
 [references/rule-file-recipe.md](references/rule-file-recipe.md): inherit the four non-negotiable directive
 groups (comments / size / reuse / structure) in this element's form, then add its layer rules as ID-tagged
 `MUST`/`MUST NOT` directives. ≤ ~120 lines, no prose, no tutorial code.
@@ -42,4 +42,4 @@ research, not memory.
 - Fill the Build/test/lint section of the root `AGENTS.md` with the exact commands (via `sync-living-docs`).
 - Confirm `opencode.jsonc`'s `.claude/rules/*.md` glob picks up the new files.
 
-Done when every stack element has an approved `<element>-standards.md` + runnable tooling, and the commands work.
+Done when every stack element has an approved `<stack>-standards.md` + runnable tooling, and the commands work.

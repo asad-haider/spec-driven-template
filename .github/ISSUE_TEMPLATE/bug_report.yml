@@ -11,7 +11,7 @@ body:
     attributes:
       label: Harness
       description: Which agent were you running the template in?
-      placeholder: Claude Code / Codex / OpenCode (and version)
+      placeholder: Claude Code / Codex / OpenCode / other (and version)
     validations:
       required: true
   - type: textarea

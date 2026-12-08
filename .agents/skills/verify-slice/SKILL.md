@@ -51,7 +51,7 @@ background work idempotent (run twice → no duplicates), no secrets staged, cod
 ## 6. Sync status before committing
 
 Stale status is the mistake that recurs most. Update everything that tracks progress: the slice's Status in
-its spec and its `docs/backlog/BACKLOG.md` row; the workstream index; roadmap status if a phase advanced.
+its spec and its `docs/backlog/BACKLOG.md` row; the workstream index (multi-workstream: `docs/specs/<workstream>/README.md`); roadmap status if a phase advanced.
 Then run `sync-living-docs` so the durable facts are homed present-tense.
 
 ## Red flags

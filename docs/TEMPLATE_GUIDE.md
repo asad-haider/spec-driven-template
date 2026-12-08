@@ -6,7 +6,7 @@ How this template works, and why it is shaped the way it is. Read once before yo
 
 Spec-driven development means the **spec is the source of truth** and code is produced from it — not the
 reverse. This template packages that discipline so a fresh project idea can be "plugged in" and built to a
-professional, industry-standard bar by any capable model (Claude, GLM, DeepSeek, open models), cheaply.
+consistent bar, with instructions short enough to keep each session cheap.
 
 ## The lifecycle
 
@@ -48,9 +48,11 @@ low and let prompt caching work.
 
 ## Harness portability
 
-Skills live once in `.agents/skills/` (committed). Claude Code reads `.claude/skills/` (links recreated by
-`scripts/sync-agent-skills.sh|.ps1` after a clone — Windows junctions cannot be committed). OpenCode reads the
-rules via `opencode.jsonc`. Codex reaches both through the root `AGENTS.md` pointers.
+Skills live once in `.agents/skills/` (committed), which Codex, OpenCode and most other skill-aware tools read
+directly. Claude Code reads `.claude/skills/` (links recreated by `scripts/sync-agent-skills.sh|.ps1` after a
+clone — Windows junctions cannot be committed) and loads `.claude/rules/` natively. OpenCode loads the rules via
+`opencode.jsonc`; other tools reach them through the root `AGENTS.md` pointers. Gemini CLI reads `AGENTS.md`
+via `.gemini/settings.json`. Tested vs untested tools: README "Tool support".
 
 ## Keeping it clean
 

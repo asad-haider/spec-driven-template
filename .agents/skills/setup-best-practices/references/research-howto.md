@@ -11,9 +11,6 @@ library/stack/best-practice question from training data alone — it goes stale.
    work now".
 4. **Native WebSearch / WebFetch** — fallback when no research MCP is configured.
 
-If none is available, say so plainly and proceed with clearly-labelled best-effort from general knowledge —
-never present a guess as a verified current fact.
-
 ## If every tool is unavailable
 
 1. State plainly which tools you tried and that each was absent.

@@ -10,14 +10,14 @@ Record a consequential decision as an immutable Architecture Decision Record. Fo
 
 ## 1. Confirm it needs an ADR
 
-Write one only if the decision is architectural AND has multiple plausible options AND is costly to reverse, or
-it affects interfaces/data/deployment/security/operations. A trivial, easily-reversed detail does NOT get an
+Write one only if the decision has multiple plausible options AND is costly to reverse, or it affects
+interfaces/data/deployment/security/operations. A trivial, easily-reversed detail does NOT get an
 ADR (that causes ADR rot) — it belongs in a spec or the code.
 
 **ADR-0001 (the technology stack) is special:** it anchors every later decision and `setup-best-practices`
 reads it to generate all stack rules. Once Accepted it is immutable — NEVER edit an accepted ADR-0001; a stack
-change gets a new superseding ADR explaining what changes and why. After writing ADR-0001, run
-`/setup-best-practices` next.
+change gets a new superseding ADR explaining what changes and why. Once `bootstrap-project` or
+`adopt-existing-project` has finished, `setup-best-practices` comes next.
 
 ## 2. Pick the next number
 
@@ -35,7 +35,7 @@ Copy `docs/decisions/adr/TEMPLATE.md` to `docs/decisions/adr/NNNN-<kebab-slug>.m
 
 ## 4. Index it
 
-Add one row to the table in `docs/decisions/adr/README.md`: `| NNNN | <decision> | Accepted |`.
+Add one row to the table in `docs/decisions/adr/README.md`: `| NNNN | <decision> | <Status> |`.
 
 ## 5. Superseding (when this changes an earlier decision)
 

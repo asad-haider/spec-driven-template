@@ -46,8 +46,7 @@ standard, convention, or value the repo does not actually exhibit; unknown stays
   choice.
 
 Route every edit through `sync-living-docs` so docs stay present-tense — no changelog lines. → Show the baseline
-docs + ADR-0001, get approval. Then point the human at `/setup-best-practices` to generate
-`.claude/rules/<stack>-standards.md` FROM the detected conventions (reuse, do not reinvent, that skill).
+docs + ADR-0001, get approval.
 
 ## Phase 4 — Seed a thin backlog for NEW work only
 
@@ -58,7 +57,8 @@ area documented before changing it, capture that as one explicit backlog item, n
 
 ## Close
 
-Point the human at the per-slice loop for each new feature: `discover-feature` (understand + research a new
+Point the human at `setup-best-practices` to generate `.claude/rules/<stack>-standards.md` FROM the detected
+conventions (reuse, do not reinvent, that skill). Then the per-slice loop for each new feature: `discover-feature` (understand + research a new
 idea) → `write-spec` → `implement-slice` → `verify-slice` → `sync-living-docs` → commit.
 
 **Brownfield specs carry three extra things** (remind the human, enforced later in `write-spec`): the integration

@@ -6,8 +6,8 @@ How Architecture Decision Records in `docs/decisions/adr/` are written. MADR-lit
 
 ## When (ADR-WHEN)
 
-- [ADR-001] MUST write an ADR when a decision is architectural, has multiple plausible options, is costly to
-  reverse, or affects interfaces/data/deployment/security/operations.
+- [ADR-001] MUST write an ADR when a decision has multiple plausible options and is costly to reverse, or when
+  it affects interfaces/data/deployment/security/operations.
 - [ADR-002] MUST NOT write an ADR for a trivial or easily-reversed implementation detail (avoids ADR rot).
 
 ## Form (ADR-FORM)
@@ -21,6 +21,6 @@ How Architecture Decision Records in `docs/decisions/adr/` are written. MADR-lit
 
 - [ADR-020] MUST treat an Accepted ADR as immutable. NEVER inline-rewrite its decision.
 - [ADR-021] MUST record a changed decision as a NEW superseding ADR that references the old one.
-- [ADR-022] MUST update ONLY the old ADR's Status row to "Superseded by NNNN" — that is the single permitted
+- [ADR-022] MUST update ONLY the old ADR's Status row to "Superseded by ADR-NNNN" — that is the single permitted
   edit to an accepted ADR.
 - [ADR-023] MUST NOT re-litigate a settled ADR without new evidence; propose a superseding ADR instead.

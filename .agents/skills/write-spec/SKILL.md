@@ -14,7 +14,7 @@ implementation prompt. Create a todo per step.
 - Read `docs/specs/SPEC_TEMPLATE.md` — follow its shape exactly.
 - Read the relevant ADRs, `packages/` contracts, `GLOSSARY.md`, and the rules in `.claude/rules/`
   ([spec-standards](../../../.claude/rules/spec-standards.md), [testing-standards](../../../.claude/rules/testing-standards.md),
-  [data-model/coding](../../../.claude/rules/coding-standards.md)). The spec references these; it does not restate them.
+  [coding-standards](../../../.claude/rules/coding-standards.md)). The spec references these; it does not restate them.
 
 ## 2. Keep it one reviewable slice
 
@@ -49,6 +49,6 @@ behaviour still holds. These stop a new feature from silently breaking what alre
 ## 6. Save & link
 
 - Single-app: `docs/specs/<ID>.md`. Multi-workstream: `docs/specs/<workstream>/<ID>.md`.
-- Update the backlog row's Spec link and the workstream index status.
+- Update the backlog row's Spec link and, if multi-workstream, the status in `docs/specs/<workstream>/README.md`.
 
 Use glossary terms throughout. Honour the data-model invariants in any data-touching behaviour.

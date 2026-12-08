@@ -31,9 +31,8 @@ Recommend a stack with reasons grounded in the research; let the human confirm o
 ## Phase 4 — Constitution
 
 Fill the project's guardrails and vocabulary: write `GLOSSARY.md` from the interview (one entry per core term
-that passes the 20-session litmus); fill the root `AGENTS.md` "What this is" + confirm the Hard guardrails read
-true for this domain; note any data invariants for a future `data-invariants` rule. → Show the glossary +
-guardrails, get approval.
+that passes the 20-session litmus); confirm the root `AGENTS.md` Hard guardrails read true for this domain;
+note any data invariants for `DATA_MODEL.md` (Phase 6). → Show the glossary + guardrails, get approval.
 
 ## Phase 5 — Adaptive scaffold
 
@@ -46,12 +45,13 @@ the real tree (via `sync-living-docs`). → Show the tree, get approval.
 
 Generate the vision/requirements/roadmap/architecture (+ data model if data-bearing) and a first-phase backlog
 per [references/doc-seeding-recipe.md](references/doc-seeding-recipe.md). Seed vision + backlog, NOT detailed
-specs (those come just-in-time via `write-spec`). → Show the seeded docs, get approval.
+specs (those come just-in-time via `write-spec`). Fill the root `AGENTS.md` "What this is" from the vision.
+→ Show the seeded docs, get approval.
 
 ## Close
 
-Point the human at `/setup-best-practices` as the next step, then the per-slice loop (`start-workstream` →
-`write-spec` → `implement-slice` → `verify-slice` → `sync-living-docs` → commit).
+Point the human at `setup-best-practices` as the next step, then the per-slice loop (`start-workstream` →
+`discover-feature` (new idea) → `write-spec` → `implement-slice` → `verify-slice` → `sync-living-docs` → commit).
 
 ## Guardrails
 

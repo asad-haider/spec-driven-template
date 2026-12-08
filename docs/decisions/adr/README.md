@@ -4,9 +4,9 @@ Consequential, hard-to-reverse choices. Each ADR is immutable once Accepted; a c
 superseding ADR** (never an inline rewrite). Template: [TEMPLATE.md](./TEMPLATE.md). Discipline:
 [adr-standards.md](../../../.claude/rules/adr-standards.md). Use the `write-adr` skill.
 
+<!-- bootstrap seeds the ADR-0001 (technology stack) row in this table. Later ADRs append below, highest ID last. -->
 | ADR | Decision | Status |
 |---|---|---|
-<!-- bootstrap seeds the ADR-0001 (technology stack) row here. Later ADRs append below, highest ID last. -->
 
 Related: open questions in [`../OPEN_DECISIONS.md`](../OPEN_DECISIONS.md); vocabulary in
 [`../../../GLOSSARY.md`](../../../GLOSSARY.md); contracts in [`../../../packages/`](../../../packages/).
