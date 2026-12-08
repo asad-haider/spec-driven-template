@@ -1,8 +1,6 @@
 <div align="center">
 
-<!-- Optional: drop a banner/logo here (recommended 600–800px wide) and a short demo GIF of an
-     agent running a spec-driven slice. A visual above the fold measurably lifts stars/engagement.
-     <img src="docs/assets/banner.png" alt="Spec-Driven Development Template" width="760"> -->
+<img src=".github/assets/banner.png" alt="Spec-Driven Template: make AI coding agents build spec-first, one verified slice at a time" width="100%">
 
 # Spec-Driven Development Template
 
@@ -104,6 +102,8 @@ discover-feature  →  start-workstream  →  write-spec (if the slice has none)
 New here? Read [`docs/TEMPLATE_GUIDE.md`](./docs/TEMPLATE_GUIDE.md) first — it explains each step and why.
 
 ## How it works
+
+<img src=".github/assets/workflow.png" alt="Once per project: bootstrap or adopt, then setup-best-practices. Every slice: write-spec, implement, verify, sync-docs, commit." width="100%">
 
 ```
 clone → sync-agent-skills → /bootstrap-project (or /adopt-existing-project) → /setup-best-practices → per-slice loop
