@@ -14,7 +14,7 @@ ALWAYS_PROTECTED = ("docs/autopilot/queue.json", "docs/autopilot/POLICY.md", "do
 RULINGS_FILE = "RULINGS.md"
 SPEC_GATE_LABEL = "spec Verification block"
 CAPS_STOP_NOTE = "run stopped by a cap before this slice finished"
-SPEC_STATUS_LINE = re.compile(r"^\*\*Status:\*\*.*$", re.MULTILINE)
+SPEC_STATUS_LINE = re.compile(r"^\*\*Status:\*\*[^\r\n]*", re.MULTILINE)
 SPEC_STATUS_DONE = "**Status:** done"
 
 
@@ -51,8 +51,8 @@ class SlicePipeline:
     def _mark_spec_done(self, subject: Subject) -> None:
         spec = self._spec_path(subject)
         if spec.is_file():
-            spec.write_text(SPEC_STATUS_LINE.sub(SPEC_STATUS_DONE, spec.read_text(encoding="utf-8"), count=1),
-                            encoding="utf-8")
+            text = spec.read_bytes().decode("utf-8")
+            spec.write_text(SPEC_STATUS_LINE.sub(SPEC_STATUS_DONE, text, count=1), encoding="utf-8", newline="")
 
     def _build(self, item: Slice, subject: Subject) -> None:
         self._ensure_spec(subject)
@@ -169,10 +169,10 @@ class SlicePipeline:
     def _park(self, item: Slice, start: str, parked: Parked) -> None:
         ref = f"{self.settings.branch_prefix}parked/{item.id}-{self.runner.state.run_id}"
         rulings = self.settings.autopilot_dir / RULINGS_FILE
-        kept_rulings = rulings.read_text(encoding="utf-8") if rulings.is_file() else None
+        kept_rulings = rulings.read_bytes() if rulings.is_file() else None
         kept = self.git.park(start, ref)
         if kept_rulings is not None:
-            rulings.write_text(kept_rulings, encoding="utf-8")
+            rulings.write_bytes(kept_rulings)
         note = f"{parked.reason} (work kept on branch {ref})" if kept else parked.reason
         append_attention(self.settings.autopilot_dir / "ATTENTION.md", item.id, note, parked.details)
         self._finish(item, parked.status, note)

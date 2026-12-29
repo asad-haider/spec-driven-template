@@ -5,6 +5,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
 from acceptance import Acceptance
+from bash_locator import find_bash
+from gates import BASH_MISSING
 from gitops import Git, GitError
 from pipeline import SlicePipeline
 from queue_store import Queue, load_queue
@@ -40,13 +42,16 @@ def preflight(settings: Settings, git: Git) -> Preflight:
         result.errors.append("docs/autopilot/POLICY.md is missing; run the plan-autopilot skill first")
     for path in (settings.config_path, policy):
         if path.is_file():
-            result.errors += [f"{path.name} still has the placeholder {hit}" for hit in PLACEHOLDER.findall(path.read_text())]
+            result.errors += [f"{path.name} still has the placeholder {hit}" for hit in PLACEHOLDER.findall(path.read_text(encoding="utf-8"))]
     if not git.is_ignored(RUN_ARTIFACTS_PROBE):
         result.errors.append("`.autopilot/` is not gitignored; add `/.autopilot/` to .gitignore")
     try:
         load_queue(settings.queue_path)
     except ValueError as invalid:
         result.errors.append(str(invalid))
+    gates = settings.gates
+    if (gates.verify_spec_block or gates.slice or gates.full) and find_bash() is None:
+        result.errors.append(BASH_MISSING)
     for role, profile in settings.role_profiles.items():
         if shutil.which(profile.command[0]) is None:
             result.errors.append(f"role {role}: command '{profile.command[0]}' is not on PATH")

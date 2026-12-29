@@ -1,8 +1,9 @@
 import re
 from dataclasses import dataclass, field
-from fnmatch import fnmatch
+from fnmatch import fnmatchcase
 from pathlib import Path
 
+from bash_locator import NOT_FOUND_HINT, find_bash
 from processes import run_in_group
 from settings import Gates
 
@@ -11,6 +12,7 @@ EXCERPT_LINES = 80
 VERIFICATION_HEADING = re.compile(r"^#{2,4}\s+Verification commands\s*$")
 HEADING = re.compile(r"^#{1,4}\s+\S")
 FENCE = "```"
+BASH_MISSING = f"bash not found: {NOT_FOUND_HINT}"
 
 LabelledScript = tuple[str, str]
 
@@ -55,11 +57,16 @@ def tamper_findings(changed: list[str], deleted: list[str], gates: Gates) -> lis
 
 def run_scripts(scripts: list[LabelledScript], cwd: Path, log_path: Path, timeout_minutes: int) -> GateResult:
     log_path.parent.mkdir(parents=True, exist_ok=True)
+    bash = find_bash()
     with log_path.open("w", encoding="utf-8") as log:
-        for label, script in scripts:
+        if bash is None:
+            log.write(f"{BASH_MISSING}\n")
+            return GateResult([BASH_MISSING], log_path)
+        for number, (label, script) in enumerate(scripts, start=1):
             log.write(f"### {label}\n")
             log.flush()
-            failure = _run_one(label, script, cwd, log, timeout_minutes * SECONDS_PER_MINUTE)
+            script_file = _write_script(log_path, number, script)
+            failure = _run_one(bash, label, script_file, cwd, log, timeout_minutes * SECONDS_PER_MINUTE)
             if failure:
                 return GateResult([failure], log_path)
     return GateResult([], log_path)
@@ -70,8 +77,15 @@ def excerpt(log_path: Path) -> str:
     return "\n".join(lines[-EXCERPT_LINES:])
 
 
-def _run_one(label: str, script: str, cwd: Path, log, timeout: float) -> str | None:
-    result = run_in_group(["bash", "-x", "-e", "-o", "pipefail", "-c", script], cwd, log, timeout)
+def _write_script(log_path: Path, number: int, script: str) -> Path:
+    script_file = log_path.with_name(f"{log_path.stem}-{number}.sh")
+    with script_file.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(script.replace("\r\n", "\n") + "\n")
+    return script_file
+
+
+def _run_one(bash: str, label: str, script_file: Path, cwd: Path, log, timeout: float) -> str | None:
+    result = run_in_group([bash, "-x", "-e", "-o", "pipefail", script_file.as_posix()], cwd, log, timeout)
     if result.timed_out:
         return f"{label} timed out"
     if not result.ok:
@@ -85,4 +99,4 @@ def _is_command(line: str) -> bool:
 
 
 def _matches(path: str, patterns: tuple[str, ...]) -> bool:
-    return any(fnmatch(path, pattern) or fnmatch(f"/{path}", pattern) for pattern in patterns)
+    return any(fnmatchcase(path, pattern) or fnmatchcase(f"/{path}", pattern) for pattern in patterns)
