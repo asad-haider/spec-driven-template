@@ -41,20 +41,24 @@ journey, never a new per-slice journey. This plan is the budget — one test per
 ## 4. Implement — in scope only
 
 - Only this slice. No future features, no unrelated refactors. Honour the out-of-scope list.
-- Write the test first, watch it fail, then minimal code to pass (TDD). Derive data shapes from `packages/`.
+- TDD, one behaviour at a time: write its test, run only that test file and watch it fail for the expected
+  reason, then write the minimal code to pass (testing-standards TST-080/081). Keep each red command and its
+  failing line; `verify-slice` and `review-slice` read them. Derive data shapes from `packages/`.
+- Keep the full suite, e2e and production builds out of this loop (TST-084).
 - Obey coding-standards: self-documenting names, almost no comments (never a spec/ticket ID or filename header
   in one), files under 300 lines, no duplication, extract shared logic at the rule of three.
 
 ## 5. Verify (evidence, not assertion)
 
-- Run the spec's Verification commands — all pass.
-- Run lint + type + test for the stack.
-- Walk the [definition-of-done](../../../.claude/rules/definition-of-done.md) checklist explicitly.
-- Then use the `verify-slice` skill for the full gate.
+Use the `verify-slice` skill. It owns the slice gate: it runs the spec's Verification block once after your last
+edit, plus the full gate when the slice touches a trigger, and walks the
+[definition-of-done](../../../.claude/rules/definition-of-done.md). Do not run those checks here first.
 
-## 6. Sync memory, report & commit
+## 6. Review, report & commit
 
-- Invoke `sync-living-docs` to route any fresh-agent-necessary fact to its one home (present-tense, not a log).
+- Recommended: run `review-slice` in implementation mode before committing, in a context that did not write
+  the code (a subagent, or a fresh session). Fix every Critical/Important finding, re-run the tests covering
+  the changed files, then the slice gate once (TST-085).
 - Report: what changed, design decisions, the checks you ran WITH their output, what you skipped and why,
   known limitations, next backlog item. Never claim passing/done without the output.
 - Commit the verified slice. Do not start the next unless asked.
@@ -65,3 +69,4 @@ journey, never a new per-slice journey. This plan is the budget — one test per
 - "The schema probably looks like…" → read it.
 - "I'll add a fresh test file for this change" → extend the existing test if it's the same behaviour.
 - "It should pass" → run it and show output.
+- "I'll run the whole suite after this edit to be safe" → run the test file; the slice gate runs once.

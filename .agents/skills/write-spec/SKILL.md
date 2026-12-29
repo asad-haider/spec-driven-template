@@ -38,7 +38,10 @@ tests (extend them) versus new (one new test each).
 ## 5. Make it verifiable
 
 End with a Verification commands block an agent can run so "all pass" = "done". Exact, runnable, no
-placeholders. If you cannot write it, you do not understand the slice — go back to step 1.
+placeholders. It is the slice gate: lint + type + unit suite + the slice's new tests by name, so it fails when
+the behaviour is missing (spec-standards VER-003/004). Add full-gate commands only for a named full-gate
+trigger; put manual or live checks under Manual checks (VER-005). If you cannot write it, you do not understand
+the slice — go back to step 1.
 
 ## 5b. Brownfield extras (existing codebase only)
 
@@ -50,5 +53,7 @@ behaviour still holds. These stop a new feature from silently breaking what alre
 
 - Single-app: `docs/specs/<ID>.md`. Multi-workstream: `docs/specs/<workstream>/<ID>.md`.
 - Update the backlog row's Spec link and, if multi-workstream, the status in `docs/specs/<workstream>/README.md`.
+- Recommended: run `review-slice` in spec mode, in a context that did not write the spec, before implementing.
+  Fix every Critical/Important finding first.
 
 Use glossary terms throughout. Honour the data-model invariants in any data-touching behaviour.

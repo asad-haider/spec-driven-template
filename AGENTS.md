@@ -69,7 +69,8 @@ spec-standards, adr-standards, agents-md-standards, definition-of-done. Per-stac
 
 ## Build / test / lint
 
-<!-- bootstrap/setup-best-practices: fill with the exact commands once the stack is chosen.
+<!-- bootstrap/setup-best-practices: fill with the exact commands once the stack is chosen, including the four
+test tiers (testing-standards TST-087): one test file · affected tests · slice gate · full gate.
 "Done" for a slice = its spec's Verification commands all pass. -->
 
 ## Decisions

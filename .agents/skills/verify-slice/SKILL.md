@@ -13,15 +13,27 @@ completion without running it. Create a todo per step.
 Open the slice's spec — its Acceptance criteria and Verification commands blocks — and
 [definition-of-done.md](../../../.claude/rules/definition-of-done.md).
 
-## 2. Run, capture, report
+## 2. Run the slice gate once, capture, report
 
-For each check, run it and capture the ACTUAL output:
-1. The spec's Verification commands block (every command).
-2. Stack lint + type + test.
+This skill owns the slice gate (testing-standards TST-082). Run it after the last code edit, once:
+1. The spec's Verification commands block (every command). It already carries lint + type + unit suite + the
+   slice's new tests; add only a stack check the block is missing.
+2. The full gate, only when the slice touches a full-gate trigger (TST-083); otherwise report "full gate: not
+   triggered".
 3. Contract re-validation: any emitted inter-component record validates against `packages/` schemas.
 
-Report each as PASS/FAIL with the output. A check you could not run is reported with the reason — never
-silently skipped, never assumed.
+Report each as PASS/FAIL with the output (failure excerpt + summary for long logs). A check you could not run is
+reported with the reason, never silently skipped, never assumed. A check that already passed on the current
+tree is cited, not re-run (TST-085). After a fix, re-run the tests covering the changed files, then this gate once.
+
+## 2b. Prove the slice is not empty
+
+- `git diff` against the slice's starting commit is non-empty and touches the spec's Files to touch.
+- Every new test named in the Verification block exists and ran (it appears in the output). An older spec whose
+  block names no tests (spec-standards VER-003): run the slice's new test files explicitly and report the gap.
+- Each new behaviour has red evidence from implementation (TST-081). Missing evidence → run that test against
+  the starting commit (for example in a temporary `git worktree`) and confirm it fails; a test that passes there
+  does not prove its behaviour.
 
 ## 3. The test gate (AC-traceability + anti-sprawl)
 
@@ -34,7 +46,7 @@ Enumerate the slice's named behaviours (happy + named edges + failures + idempot
   state transition, error type, or access rule earns a separate test.
 - **Anti-sprawl:** a new test whose purpose duplicates an existing test's → should have extended it; flag for
   merge. An integration/e2e test re-exercising a journey already covered → should have folded in; flag.
-- Confirm no banned shallow patterns (testing-standards TST-010/011).
+- Confirm no banned shallow patterns (testing-standards TST-010/011/013).
 
 ## 4. Walk the checklist
 
@@ -44,7 +56,7 @@ background work idempotent (run twice → no duplicates), no secrets staged, cod
 
 ## 5. Verdict
 
-- All pass → state it plainly with the evidence; safe to commit.
+- All pass → state it plainly with the evidence; ready for `review-slice` (if used) and commit.
 - Anything fails → say so, show the failing output, fix it (if in scope) or surface it as a blocker. Do NOT
   report success.
 
@@ -59,3 +71,4 @@ Then run `sync-living-docs` so the durable facts are homed present-tense.
 - "Tests should pass" / "that looks right" → run it, paste the output.
 - "I edited the files so it's done" → editing ≠ verified.
 - Skipping a check and not mentioning it → forbidden; report every skip.
+- "Run everything again to be sure" on an unchanged tree → cite the passing output instead.

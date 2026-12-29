@@ -48,10 +48,20 @@ allows (testing-standards TST-001).
 
 ### Verification commands
 
+The slice gate (testing-standards TST-082): lint + type + unit suite + this slice's new tests by name, so the
+block fails when the behaviour is missing. Add full-gate commands only for a full-gate trigger (TST-083).
+
 ```bash
 # Exact commands, runnable from the repo root or workstream dir. No placeholders.
 # All must pass for the slice to be done.
+# Full gate: not triggered | <trigger> → <full-gate command>
 ```
+
+### Manual checks (optional)
+
+Visual, live-service or post-deploy checks a human runs. They inform review; they are not verification.
+
+- <check> → <what to look for>
 
 ### Files to touch
 
