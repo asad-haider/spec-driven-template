@@ -39,7 +39,7 @@ class HappyPathTest(LoopTestCase):
         self.assertEqual(stop, STOP_COMPLETE)
         self.assertEqual([self.status("A"), self.status("B")], ["done", "done"])
         self.assertTrue(self.tracked("src/A.txt"))
-        self.assertIn("Stop reason: **" + STOP_COMPLETE, (self.project.root / "docs/autopilot/REPORT.md").read_text())
+        self.assertIn("Stop reason: **" + STOP_COMPLETE, (self.project.root / "docs/autopilot/REPORT.md").read_text(encoding="utf-8"))
 
     def test_marks_the_spec_done_when_the_slice_is_done(self):
         self.run_loop({})
@@ -104,7 +104,7 @@ class GateTest(LoopTestCase):
     def test_flag_parks_the_slice_and_copies_the_reason_into_attention(self):
         self.run_loop({"A": {"implement": "flag"}})
         self.assertEqual(self.status("A"), "input-required")
-        attention = (self.project.root / "docs/autopilot/ATTENTION.md").read_text()
+        attention = (self.project.root / "docs/autopilot/ATTENTION.md").read_text(encoding="utf-8")
         self.assertIn("> Decide between A and B.", attention)
         self.assertIn("(.autopilot/runs/", attention)
 
@@ -127,9 +127,9 @@ class ReviewTest(LoopTestCase):
     def test_spec_review_failure_is_fixed_by_the_writer_before_implementation(self):
         self.run_loop({"A": {"spec-review": ["FAIL", "PASS"]}})
         self.assertEqual(self.status("A"), "done")
-        self.assertIn("Revised after review.", (self.project.root / "docs/specs/A.md").read_text())
+        self.assertIn("Revised after review.", (self.project.root / "docs/specs/A.md").read_text(encoding="utf-8"))
         second_review = sorted((self.project.root / ".autopilot/runs").glob("*/A/spec-review-2.md"))[0]
-        self.assertIn("spec-review-1.md", second_review.read_text())
+        self.assertIn("spec-review-1.md", second_review.read_text(encoding="utf-8"))
 
     def test_discards_reviewer_commits_and_ignores_that_verdict(self):
         self.run_loop({"A": {"code-review": ["commit_PASS", "PASS"]}})
@@ -140,13 +140,13 @@ class ReviewTest(LoopTestCase):
         stop = self.run_loop({"A": {"spec-review": "FLAG"}})
         self.assertEqual(stop, STOP_PARKED)
         self.assertEqual([self.status("A"), self.status("B")], ["input-required", "todo"])
-        self.assertIn("**A**", (self.project.root / "docs/autopilot/ATTENTION.md").read_text())
+        self.assertIn("**A**", (self.project.root / "docs/autopilot/ATTENTION.md").read_text(encoding="utf-8"))
 
     def test_parks_after_the_review_round_cap(self):
         self.run_loop({"A": {"code-review": "FAIL"}})
         self.assertEqual(self.status("A"), "deferred")
         self.assertEqual(self.row("A")["review_rounds"], 3)
-        self.assertIn("**A**: code review not passing", (self.project.root / "docs/autopilot/ATTENTION.md").read_text())
+        self.assertIn("**A**: code review not passing", (self.project.root / "docs/autopilot/ATTENTION.md").read_text(encoding="utf-8"))
 
 
 class AcceptanceTest(LoopTestCase):
@@ -177,7 +177,7 @@ class AcceptanceWithParkedSlicesTest(LoopTestCase):
         self.assertEqual(stop, STOP_PARKED)
         self.assertEqual([self.status("A"), self.status("C"), self.status("D")], ["deferred", "done", "done"])
         parked_seen = sorted((self.project.root / ".autopilot/runs").glob("*/ACCEPTANCE/*.parked"))
-        self.assertIn("A", parked_seen[0].read_text())
+        self.assertIn("A", parked_seen[0].read_text(encoding="utf-8"))
 
 
 class FailingFullGateTest(LoopTestCase):

@@ -73,4 +73,5 @@ class Git:
         return result.stdout.strip()
 
     def _raw(self, *args: str) -> subprocess.CompletedProcess:
-        return subprocess.run(["git", *args], cwd=self.root, capture_output=True, text=True, check=False)
+        return subprocess.run(["git", "-c", "core.quotepath=false", *args], cwd=self.root, capture_output=True,
+                              text=True, encoding="utf-8", errors="replace", check=False)

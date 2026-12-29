@@ -81,7 +81,8 @@ class StepRunner:
         raise Parked(DEFERRED, f"agent step '{step}' failed {tries} times ({self.display(run.log_path)})")
 
     def display(self, path: Path) -> str:
-        return str(path.relative_to(self.settings.root)) if path.is_relative_to(self.settings.root) else str(path)
+        shown = path.relative_to(self.settings.root) if path.is_relative_to(self.settings.root) else path
+        return shown.as_posix()
 
     def check_caps(self) -> None:
         caps = self.settings.caps

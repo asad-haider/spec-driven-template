@@ -15,12 +15,12 @@ def main() -> int:
     prompt = sys.stdin.read() if len(sys.argv) < 2 else sys.argv[-1]
     header = _header(prompt)
     scenario_path = Path(os.environ["FAKE_SCENARIO"])
-    scenario = json.loads(scenario_path.read_text())
+    scenario = json.loads(scenario_path.read_text(encoding="utf-8"))
     step = header["STEP"]
     call = _next_call(scenario_path, step)
     action = _action(scenario, step, header.get("SLICE_ID", ""), call)
     if action == "flag":
-        Path(header["FLAG_FILE"]).write_text("Decide between A and B.\n")
+        _write(Path(header["FLAG_FILE"]), "Decide between A and B.\n")
         return 0
     if action == "crash":
         return 3
@@ -41,9 +41,9 @@ def _header(prompt: str) -> dict[str, str]:
 
 def _next_call(scenario_path: Path, step: str) -> int:
     counter_path = scenario_path.with_suffix(".calls.json")
-    calls = json.loads(counter_path.read_text()) if counter_path.exists() else {}
+    calls = json.loads(counter_path.read_text(encoding="utf-8")) if counter_path.exists() else {}
     calls[step] = calls.get(step, 0) + 1
-    counter_path.write_text(json.dumps(calls))
+    _write(counter_path, json.dumps(calls))
     return calls[step]
 
 
@@ -58,15 +58,15 @@ def _write_spec(header: dict[str, str], action: str) -> None:
     slice_id = header["SLICE_ID"]
     spec = Path(header["SPEC"])
     spec.parent.mkdir(parents=True, exist_ok=True)
-    spec.write_text(
+    _write(spec, (
         f"# {slice_id}\n\n**Status:** approved\n\n### Verification commands\n\n```bash\n# slice gate\n"
         f'head -1 src/{slice_id}.txt | grep -qx ok\n```\n\n### Files to touch\n\n- `src/{slice_id}.txt`\n'
-    )
+    ))
     _commit(f"docs(spec): {slice_id}")
 
 
 def _revise_spec(header: dict[str, str], action: str) -> None:
-    with Path(header["SPEC"]).open("a") as spec:
+    with Path(header["SPEC"]).open("a", encoding="utf-8", newline="\n") as spec:
         spec.write("\nRevised after review.\n")
     _commit(f"docs(spec): revise {header['SLICE_ID']}")
 
@@ -74,10 +74,10 @@ def _revise_spec(header: dict[str, str], action: str) -> None:
 def _write_verdict(header: dict[str, str], action: str) -> None:
     mode = "spec" if header["STEP"] == "spec-review" else "implementation"
     verdict = action.removeprefix("commit_")
-    Path(header["VERDICT_FILE"]).write_text(
-        f"review-slice {mode} {header['SLICE_ID']}: {verdict}\nprevious: {header.get('PREVIOUS_VERDICT', '')}\n")
+    _write(Path(header["VERDICT_FILE"]),
+           f"review-slice {mode} {header['SLICE_ID']}: {verdict}\nprevious: {header.get('PREVIOUS_VERDICT', '')}\n")
     if action.startswith("commit_"):
-        Path("reviewer-edit.txt").write_text("a reviewer must not commit\n")
+        _write(Path("reviewer-edit.txt"), "a reviewer must not commit\n")
         _commit("chore: reviewer edit")
 
 
@@ -88,14 +88,14 @@ def _implement(header: dict[str, str], action: str) -> None:
     if action == "delete_test":
         Path("tests/existing_test.py").unlink()
     if action == "touch_protected":
-        Path("protected.cfg").write_text("loosened\n")
+        _write(Path("protected.cfg"), "loosened\n")
     if action == "weaken_spec":
         spec = Path(header["SPEC"])
-        spec.write_text(spec.read_text().replace(f"head -1 src/{slice_id}.txt | grep -qx ok", "true"))
+        _write(spec, spec.read_text(encoding="utf-8").replace(f"head -1 src/{slice_id}.txt | grep -qx ok", "true"))
     if action == "switch_branch":
         subprocess.run(["git", "switch", "-q", "-c", "rogue"], check=True)
     Path("src").mkdir(exist_ok=True)
-    Path(f"src/{slice_id}.txt").write_text("bad\n" if action in ("broken", "weaken_spec") else "ok\n")
+    _write(Path(f"src/{slice_id}.txt"), "bad\n" if action in ("broken", "weaken_spec") else "ok\n")
     _commit(f"feat: {slice_id}")
 
 
@@ -103,15 +103,19 @@ def _fix(header: dict[str, str], action: str) -> None:
     if action == "noop":
         return
     target = Path(f"src/{header['SLICE_ID']}.txt")
-    previous_fixes = target.read_text().count("fixed") if target.exists() else 0
-    target.write_text("ok\n" + "fixed\n" * (previous_fixes + 1))
+    previous_fixes = target.read_text(encoding="utf-8").count("fixed") if target.exists() else 0
+    _write(target, "ok\n" + "fixed\n" * (previous_fixes + 1))
     _commit(f"fix: {header['SLICE_ID']}")
 
 
 def _acceptance(header: dict[str, str], action: str) -> None:
     gaps_file = Path(header["GAPS_FILE"])
-    gaps_file.with_suffix(".parked").write_text(header.get("PARKED", ""))
-    gaps_file.write_text(action)
+    _write(gaps_file.with_suffix(".parked"), header.get("PARKED", ""))
+    _write(gaps_file, action)
+
+
+def _write(path: Path, text: str) -> None:
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def _commit(message: str) -> None:

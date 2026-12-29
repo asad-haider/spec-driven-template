@@ -1,10 +1,14 @@
 import json
+import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
-from agent import build_command
-from gates import tamper_findings, verification_script
+from agent import PROMPT_FILE_POINTER, build_command, prompt_argument
+from bash_locator import first_git_bash
+from gates import run_scripts, tamper_findings, verification_script
+from processes import run_in_group
 from queue_store import Queue, QueueError, Slice, load_queue
 from settings import ConfigError, Gates, Profile, load_settings
 from verdict import read_verdict
@@ -64,7 +68,7 @@ class VerdictTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "verdict.md"
             for text, expected in cases.items():
-                path.write_text(f"{text}\nCritical: 0\n")
+                path.write_text(f"{text}\nCritical: 0\n", encoding="utf-8")
                 with self.subTest(text=text):
                     self.assertEqual(read_verdict(path, "USR-1"), expected)
             self.assertIsNone(read_verdict(Path(tmp) / "absent.md", "USR-1"))
@@ -80,7 +84,8 @@ class VerdictTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "verdict.md"
             for findings, expected in cases.items():
-                path.write_text(f"- [Critical] earlier round → ADDRESSED\nreview-slice implementation USR-1: PASS\n{findings}")
+                path.write_text(f"- [Critical] earlier round → ADDRESSED\nreview-slice implementation USR-1: PASS\n{findings}",
+                                encoding="utf-8")
                 with self.subTest(findings=findings):
                     self.assertEqual(read_verdict(path, "USR-1"), expected)
 
@@ -93,6 +98,57 @@ class BuildCommandTest(unittest.TestCase):
     def test_passes_the_prompt_after_its_flag_and_omits_model_args_without_a_model(self):
         profile = Profile("x", ("tool",), ("--model", "{model}"), prompt_flag="-p")
         self.assertEqual(build_command(profile, "do it", None), ["tool", "-p", "do it"])
+
+
+class PromptArgumentTest(unittest.TestCase):
+    def test_points_a_windows_batch_shim_at_the_prompt_file(self):
+        prompt_file = Path("runs/A/implement-agent-1.prompt.md")
+        cases = {"C:/npm/pi.CMD": PROMPT_FILE_POINTER.format(path=prompt_file.as_posix()),
+                 "C:/tools/claude.exe": "do it", "/usr/local/bin/pi": "do it", None: "do it"}
+        for executable, expected in cases.items():
+            with self.subTest(executable=executable):
+                self.assertEqual(prompt_argument("do it", prompt_file, executable), expected)
+
+
+class BashLocatorTest(unittest.TestCase):
+    def test_skips_wsl_launchers_and_picks_the_first_real_bash(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            launchers = [Path(tmp) / "Windows" / "System32" / "bash.exe", Path(tmp) / "WindowsApps" / "bash.exe"]
+            git_bash = Path(tmp) / "Git" / "bin" / "bash.exe"
+            for path in (*launchers, git_bash):
+                path.parent.mkdir(parents=True)
+                path.write_text("", encoding="utf-8")
+            missing = Path(tmp) / "absent" / "bash.exe"
+            self.assertEqual(first_git_bash([*launchers, missing, git_bash]), str(git_bash))
+            self.assertIsNone(first_git_bash(launchers))
+
+
+class GateScriptTest(unittest.TestCase):
+    def test_runs_a_verification_block_checked_out_with_crlf_line_endings(self):
+        spec = "### Verification commands\r\n\r\n```bash\r\ntest -d .\r\ntrue\r\n```\r\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            result = run_scripts([("spec", verification_script(spec))], Path(tmp), Path(tmp) / "gate.log", 1)
+            self.assertTrue(result.ok, (Path(tmp) / "gate.log").read_text(encoding="utf-8"))
+
+
+GRANDCHILD_SURVIVAL_SECONDS = 2
+SPAWNER = """
+import subprocess, sys, time
+subprocess.Popen([sys.executable, "-c", "import time, pathlib; time.sleep({delay}); pathlib.Path({marker!r}).write_text('alive')"])
+time.sleep(30)
+"""
+
+
+class ProcessTreeTest(unittest.TestCase):
+    def test_a_timed_out_step_takes_its_grandchildren_down_with_it(self):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            marker = Path(tmp) / "survived"
+            script = SPAWNER.format(delay=GRANDCHILD_SURVIVAL_SECONDS, marker=str(marker))
+            with (Path(tmp) / "run.log").open("w", encoding="utf-8") as log:
+                result = run_in_group([sys.executable, "-c", script], Path(tmp), log, timeout_seconds=1)
+            time.sleep(GRANDCHILD_SURVIVAL_SECONDS + 1)
+            self.assertTrue(result.timed_out)
+            self.assertFalse(marker.exists())
 
 
 class QueueTest(unittest.TestCase):
@@ -115,12 +171,14 @@ class QueueTest(unittest.TestCase):
             "self dependency": [{"id": "A", "title": "a", "spec": "a", "deps": ["A"]}],
             "unsafe id": [{"id": "../A", "title": "a", "spec": "a"}],
             "spec outside the repo": [{"id": "A", "title": "a", "spec": "../a.md"}],
+            "windows spec outside the repo": [{"id": "A", "title": "a", "spec": "..\\a.md"}],
+            "windows absolute spec": [{"id": "A", "title": "a", "spec": "C:/specs/a.md"}],
             "deps not a list": [{"id": "A", "title": "a", "spec": "a", "deps": "B"}],
         }
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "queue.json"
             for name, slices in cases.items():
-                path.write_text(json.dumps({"version": 1, "slices": slices}))
+                path.write_text(json.dumps({"version": 1, "slices": slices}), encoding="utf-8")
                 with self.subTest(case=name), self.assertRaises(QueueError):
                     load_queue(path)
 
@@ -135,7 +193,7 @@ class SettingsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             config = Path(tmp) / "config.toml"
             for name, text in cases.items():
-                config.write_text(text if "roles" in text else text + roles)
+                config.write_text(text if "roles" in text else text + roles, encoding="utf-8")
                 with self.subTest(case=name), self.assertRaises(ConfigError):
                     load_settings(Path(tmp), config, profiles)
 

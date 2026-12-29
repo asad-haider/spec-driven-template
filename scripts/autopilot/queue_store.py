@@ -1,7 +1,7 @@
 import json
 import re
 from dataclasses import asdict, dataclass, field
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 TODO = "todo"
 DONE = "done"
@@ -95,12 +95,17 @@ def _validate_one(item: Slice, ids: set[str]) -> None:
         raise QueueError(f"slice id '{item.id}' must match {SLICE_ID.pattern}")
     if item.status not in STATUSES:
         raise QueueError(f"slice {item.id} has invalid status '{item.status}'")
-    spec = PurePosixPath(item.spec)
-    if spec.is_absolute() or ".." in spec.parts:
+    if not _is_inside_repo(item.spec):
         raise QueueError(f"slice {item.id} spec must be a path inside the repo: {item.spec}")
     unknown = [dep for dep in item.deps if dep not in ids]
     if unknown:
         raise QueueError(f"slice {item.id} depends on unknown {', '.join(unknown)}")
+
+
+def _is_inside_repo(spec: str) -> bool:
+    posix, windows = PurePosixPath(spec), PureWindowsPath(spec)
+    escapes = ".." in posix.parts or ".." in windows.parts
+    return not (posix.is_absolute() or windows.is_absolute() or windows.drive or escapes)
 
 
 def _reject_cycles(slices: list[Slice]) -> None:

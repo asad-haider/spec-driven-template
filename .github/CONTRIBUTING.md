@@ -33,7 +33,9 @@ The template enforces a few disciplines on the projects it generates, and it hol
 
    It checks skill/rule sizes, description length, domain-neutrality, and that every `.claude/skills` link resolves.
    If you changed `scripts/autopilot/`, also run its tests:
-   `cd scripts/autopilot && python3 -m unittest discover -s tests -t .`
+   `cd scripts/autopilot && python3 -m unittest discover -s tests -t .`. Keep the driver portable to Linux,
+   macOS and Windows: UTF-8 for every file and subprocess, no POSIX-only calls outside `processes.py`, and gate
+   commands through `bash_locator.find_bash`.
 
 2. Keep the change to one reviewable concern. Small, focused PRs get merged faster.
 3. Describe the *why* in the PR body (the PR template prompts you).

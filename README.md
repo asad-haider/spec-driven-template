@@ -143,8 +143,10 @@ python3 scripts/autopilot/autopilot.py run      # in a container, VM or throwawa
 ```
 
 It works on its own branch, parks what it cannot finish instead of looping, and writes
-`docs/autopilot/REPORT.md`. A human merges. Needs Python 3.11+, git and bash on macOS or Linux (WSL on
-Windows); the driver's own tests run with `cd scripts/autopilot && python3 -m unittest discover -s tests -t .`.
+`docs/autopilot/REPORT.md`. A human merges. Needs Python 3.11+, git and bash on macOS, Linux or Windows. On
+Windows it uses Git Bash (from Git for Windows) and skips the WSL `bash.exe`; set `AUTOPILOT_BASH` to use another
+bash, and run the commands with `py` or `python` instead of `python3`. The driver's own tests run with
+`cd scripts/autopilot && python3 -m unittest discover -s tests -t .`.
 
 ## How it works
 

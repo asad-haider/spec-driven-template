@@ -68,8 +68,8 @@ and queue together: this is the last time a human sees the plan before the run. 
 ## Close
 
 Tell the human how to start and where results land:
-- `python3 scripts/autopilot/autopilot.py run` (inside a container, VM, or throwaway clone: the agents run with
-  permission prompts disabled).
+- `python3 scripts/autopilot/autopilot.py run` (`py` on Windows), inside a container, VM, or throwaway clone:
+  the agents run with permission prompts disabled.
 - The run works on its own `autopilot/<timestamp>` branch; a human merges.
 - Results: `docs/autopilot/REPORT.md`, `RULINGS.md` (decisions to audit), `ATTENTION.md` (items parked for a
   human). `python3 scripts/autopilot/autopilot.py status` shows the queue at any time.
