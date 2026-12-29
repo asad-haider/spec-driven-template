@@ -42,8 +42,9 @@ journey, never a new per-slice journey. This plan is the budget — one test per
 
 - Only this slice. No future features, no unrelated refactors. Honour the out-of-scope list.
 - TDD, one behaviour at a time: write its test, run only that test file and watch it fail for the expected
-  reason, then write the minimal code to pass (testing-standards TST-080/081). Keep each red command and its
-  failing line; `verify-slice` and `review-slice` read them. Derive data shapes from `packages/`.
+  reason, then write the minimal code to pass (testing-standards TST-080/081). At each red run, note
+  `- red: <test> failed: <failing line>` for the commit's `Verified:` block (`verify-slice` §2). Derive data
+  shapes from `packages/`.
 - Keep the full suite, e2e and production builds out of this loop (TST-084).
 - Obey coding-standards: self-documenting names, almost no comments (never a spec/ticket ID or filename header
   in one), files under 300 lines, no duplication, extract shared logic at the rule of three.

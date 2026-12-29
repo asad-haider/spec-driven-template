@@ -31,6 +31,9 @@ changes after the gate (TST-085). Then run it once:
    triggered".
 3. Contract re-validation: any emitted inter-component record validates against `packages/` schemas.
 
+A check that already fails at the slice's starting commit (pre-existing lint debt, a broken suite): run it there
+once, and report it as `pre-existing: <n> at base, <n> now` instead of PASS/FAIL.
+
 Report each as PASS/FAIL with the output (failure excerpt + summary for long logs). A check you could not run is
 reported with the reason, never silently skipped, never assumed. A check that already passed on the current
 tree is cited, not re-run (TST-085). After a fix, re-run the tests covering the changed files, then this gate once.
@@ -43,6 +46,8 @@ Verified:
 - slice gate: <command> -> PASS (<n> tests)
 - full gate: not triggered | <trigger> -> PASS
 ```
+
+Every line is required: one `red:` per new behaviour, the slice gate, and the full-gate line.
 
 ## 2b. Prove the slice is not empty
 

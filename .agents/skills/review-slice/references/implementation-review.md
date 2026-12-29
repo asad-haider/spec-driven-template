@@ -9,7 +9,10 @@ reviewing the quality of the wrong code wastes the round.
   spec or scope creep.
 - `verify-slice` evidence exists for the current HEAD: slice gate output after the last commit, red evidence
   per new behaviour (testing-standards TST-081), and the full-gate result or "not triggered" with the reason.
-  Missing evidence → Not verified; the verdict cannot be PASS, and the fix is "run `verify-slice`".
+  Missing evidence:
+  - no slice-gate result → Not verified (load-bearing); the verdict cannot be PASS; fix: run `verify-slice`;
+  - a missing `red:` line → Minor when stage 1 confirms that test would fail against a stub, else Important;
+  - a missing full-gate line → Minor when you agree no trigger applies (TST-083), else Important.
 - Spec edits inside the slice diff: Status and notes are fine; a changed AC, behaviour, or contract is
   Important (the spec was bent to fit the code) unless the change is recorded as a decision.
 - Protected paths changed without a spec reason → Critical: an existing test deleted or weakened, an assertion

@@ -56,7 +56,7 @@ Not verified: <check> (<reason>)
 
 - **PASS:** no Critical or Important finding, and nothing load-bearing is Not verified.
 - **FAIL:** any Critical or Important finding, or a load-bearing check Not verified that the author can close
-  (for example missing `verify-slice` evidence).
+  (for example no slice-gate evidence at all).
 - **FLAG:** the fix needs a human decision outside the spec: scope, a product choice, a security trade-off, an
   ADR conflict.
 

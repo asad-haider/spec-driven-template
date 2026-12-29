@@ -37,7 +37,7 @@ Follow `docs/specs/SPEC_TEMPLATE.md` exactly.
   understood yet.
 - [VER-003] MUST name the slice's new or changed tests in the block (file path or test-name filter), so the
   block fails when the behaviour is missing. A block of generic `lint && test` alone passes on an empty
-  implementation.
+  implementation. Running the named file before the suite is part of the one gate, not a re-run (TST-085).
 - [VER-004] MUST scope the block to the slice gate (testing-standards TST-082). Add full-gate commands only
   when the slice touches a full-gate trigger (TST-083), and name the trigger beside them.
 - [VER-005] MUST keep the block automated and local. Manual, visual, live-service or production checks go in
