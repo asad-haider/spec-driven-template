@@ -50,7 +50,7 @@ stable files that keep token cost low and prompt caching effective.
 
 | | |
 |---|---|
-| **Eleven workflow skills** | Gated bootstrap/adopt, researched best-practices setup, feature discovery, spec writing, slice implementation, verification, independent spec and code review, ADR authoring, and living-docs sync — each forces the agent to read and verify against your docs. |
+| **Twelve workflow skills** | Gated bootstrap/adopt, researched best-practices setup, feature discovery, spec writing, slice implementation, verification, independent spec and code review, autopilot planning, ADR authoring, and living-docs sync — each forces the agent to read and verify against your docs. |
 | **Enforced standards** | An anti-slop coding standard, a test-discipline clamp, spec/ADR/docs standards, and a definition of done — all in `.claude/rules/`, as imperative `MUST`/`MUST NOT` directives. |
 | **Researched per-stack rules** | After your stack is locked, `setup-best-practices` researches it and generates enforced `<stack>-standards.md` plus runnable lint/type/test config — current, not a stale curated library. |
 | **A full doc stack** | Product vision → requirements → roadmap → architecture → data model → ADRs → backlog → per-slice specs, each with a template. |
@@ -129,6 +129,20 @@ start-workstream  →  discover-feature (new idea, no backlog row yet)  →  wri
 ```
 
 New here? Read [`docs/TEMPLATE_GUIDE.md`](./docs/TEMPLATE_GUIDE.md) first — it explains each step and why.
+
+**Optional: build the whole backlog unattended.** After setup, `/plan-autopilot` asks every open question up
+front and writes an autonomy contract. Then a plain Python driver (standard library, no LLM in the control loop)
+runs each slice through spec → spec review → implement → its own gate → code review → commit, each step in a
+fresh session of the CLI you choose per role (Claude Code, Codex, OpenCode, pi, or your own profile), and
+finishes with an acceptance pass that turns gaps into new slices:
+
+```bash
+python3 scripts/autopilot/autopilot.py preflight
+python3 scripts/autopilot/autopilot.py run      # in a container, VM or throwaway clone
+```
+
+It works on its own branch, parks what it cannot finish instead of looping, and writes
+`docs/autopilot/REPORT.md`. A human merges.
 
 ## How it works
 

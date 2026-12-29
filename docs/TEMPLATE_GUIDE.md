@@ -33,6 +33,13 @@ clone → sync-agent-skills → /bootstrap-project (or /adopt-existing-project) 
    fresh session). Tests run in three tiers (testing-standards TST-RUN): the test file while implementing, the
    slice gate once in `verify-slice`, and the full gate at epic, merge or acceptance boundaries.
 
+4. **Autopilot (optional)**: `plan-autopilot` front-loads every question (discovery per epic, an assumption
+   red-team, the acceptance profile) and writes `docs/autopilot/`. `scripts/autopilot/autopilot.py run` then
+   drives the per-slice loop unattended: the driver, not a model, picks slices, runs each step in a fresh CLI
+   session, re-runs the spec's Verification block itself, rejects empty or test-deleting changes, requires a
+   `review-slice` PASS, retries a bounded number of times, parks what it cannot finish, and stops only when
+   every slice is done and the acceptance pass finds no gaps (or a cap is hit).
+
 ## The two disciplines this template is strict about
 
 - **Professional code, not AI-slop.** `coding-standards.md` enforces self-documenting names, almost no

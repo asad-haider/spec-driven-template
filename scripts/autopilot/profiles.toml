@@ -1,0 +1,21 @@
+[opencode]
+command = ["opencode", "run", "--format", "json", "--auto", "--archived"]
+model_args = ["--model", "{model}"]
+
+[claude]
+command = ["claude", "-p", "--output-format", "json", "--permission-mode", "bypassPermissions"]
+model_args = ["--model", "{model}"]
+
+[codex]
+command = ["codex", "exec", "--json", "--sandbox", "workspace-write"]
+model_args = ["-m", "{model}"]
+
+[pi]
+command = ["pi", "-p", "--mode", "json", "--no-session"]
+model_args = ["--model", "{model}"]
+
+[gemini]
+command = ["gemini", "--yolo"]
+prompt_flag = "-p"
+model_args = ["--model", "{model}"]
+verified = false

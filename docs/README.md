@@ -21,6 +21,12 @@ Spec-driven delivery docs. Read in this order; each layer answers a different qu
 - `specs/` — per-slice specs (single-app: `specs/<ID>.md`; multi-workstream: `specs/<workstream>/`).
 - `specs/SPEC_TEMPLATE.md` — the template every spec follows.
 
+## Autopilot (optional)
+
+- `autopilot/` — exists only after `plan-autopilot`: `POLICY.md` (autonomy contract), `config.toml` (roles,
+  caps, gates), `queue.json` (driver-owned slice state), `RULINGS.md`, `ATTENTION.md`, `REPORT.md`. The driver is
+  `scripts/autopilot/`.
+
 ## Supporting
 
 - `risks/RISK_REGISTER.md` — product/data/operational risks.
