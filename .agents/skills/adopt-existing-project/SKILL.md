@@ -59,7 +59,8 @@ area documented before changing it, capture that as one explicit backlog item, n
 
 Point the human at `setup-best-practices` to generate `.claude/rules/<stack>-standards.md` FROM the detected
 conventions (reuse, do not reinvent, that skill). Then the per-slice loop for each new feature: `discover-feature` (understand + research a new
-idea) → `write-spec` → `implement-slice` → `verify-slice` → `sync-living-docs` → commit.
+idea) → `write-spec` → `review-slice` (spec) → `implement-slice` → `verify-slice` → `review-slice`
+(implementation) → `sync-living-docs` → commit.
 
 **Brownfield specs carry three extra things** (remind the human, enforced later in `write-spec`): the integration
 points the change touches, the invariants that must NOT change in adjacent code, and regression acceptance

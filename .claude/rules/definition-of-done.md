@@ -27,7 +27,7 @@ A slice is done only when ALL of these hold. "I edited the files" is NOT done.
     limitations. Never claim "passing" without the command output.
 12. **Committed.** A completed, verified slice is committed before the next begins.
 
-When the slice is reviewed with `review-slice` (recommended; required in autonomous runs), its implementation
-verdict is PASS before the commit.
+When the slice is reviewed with `review-slice` (recommended), its implementation verdict is PASS before the
+commit.
 
 If any item fails, the slice is not done — fix it or surface the blocker. Do not report success.

@@ -50,7 +50,7 @@ stable files that keep token cost low and prompt caching effective.
 
 | | |
 |---|---|
-| **Ten workflow skills** | Gated bootstrap/adopt, researched best-practices setup, feature discovery, spec writing, slice implementation, verification, ADR authoring, and living-docs sync — each forces the agent to read and verify against your docs. |
+| **Eleven workflow skills** | Gated bootstrap/adopt, researched best-practices setup, feature discovery, spec writing, slice implementation, verification, independent spec and code review, ADR authoring, and living-docs sync — each forces the agent to read and verify against your docs. |
 | **Enforced standards** | An anti-slop coding standard, a test-discipline clamp, spec/ADR/docs standards, and a definition of done — all in `.claude/rules/`, as imperative `MUST`/`MUST NOT` directives. |
 | **Researched per-stack rules** | After your stack is locked, `setup-best-practices` researches it and generates enforced `<stack>-standards.md` plus runnable lint/type/test config — current, not a stale curated library. |
 | **A full doc stack** | Product vision → requirements → roadmap → architecture → data model → ADRs → backlog → per-slice specs, each with a template. |
@@ -124,7 +124,8 @@ After that, build one slice at a time — each in a fresh session keeps context 
 
 ```
 start-workstream  →  discover-feature (new idea, no backlog row yet)  →  write-spec (if the slice has none)
-                  →  implement-slice  →  verify-slice  →  sync-living-docs  →  commit
+                  →  review-slice (spec)  →  implement-slice  →  verify-slice  →  review-slice (implementation)
+                  →  sync-living-docs  →  commit
 ```
 
 New here? Read [`docs/TEMPLATE_GUIDE.md`](./docs/TEMPLATE_GUIDE.md) first — it explains each step and why.

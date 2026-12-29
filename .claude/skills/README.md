@@ -13,12 +13,14 @@ recreated by `scripts/sync-agent-skills.(sh|ps1)` after a fresh clone.
 | [start-workstream](../../.agents/skills/start-workstream/SKILL.md) | entering/resuming a workstream | read the right docs + rules; state the boundary |
 | [write-spec](../../.agents/skills/write-spec/SKILL.md) | a backlog story needs a spec | template compliance; descriptive ACs; runnable verification |
 | [implement-slice](../../.agents/skills/implement-slice/SKILL.md) | before writing code for a slice | read spec/ADRs/schema/rules; plan tests to avoid sprawl; in scope |
-| [verify-slice](../../.agents/skills/verify-slice/SKILL.md) | before claiming done/committing | real output as evidence; AC-traceability + anti-sprawl gate |
+| [verify-slice](../../.agents/skills/verify-slice/SKILL.md) | before claiming done/committing | slice gate run once; real output as evidence; AC-traceability + anti-sprawl gate |
+| [review-slice](../../.agents/skills/review-slice/SKILL.md) | a spec is written, or a slice passed verify-slice | independent read-only review: spec mode (assumptions, edge cases, empty-passing verification), implementation mode (AC compliance, then quality); PASS/FAIL/FLAG |
 | [write-adr](../../.agents/skills/write-adr/SKILL.md) | a consequential decision arises | MADR-lite, auto-numbered, immutable, superseding |
 | [sync-living-docs](../../.agents/skills/sync-living-docs/SKILL.md) | a slice landed / a convention changed | route the fact to its one home; docs stay present-tense |
 
 Rules they reference: [`.claude/rules/`](../rules/README.md).
 
 Typical flow, once set up: `start-workstream` (once) → `discover-feature` (if a new idea has no backlog row
-yet) → `write-spec` (if no spec) → `implement-slice` → `verify-slice` → `sync-living-docs` → commit. One slice
+yet) → `write-spec` (if no spec) → `review-slice` (spec) → `implement-slice` → `verify-slice` → `review-slice`
+(implementation) → `sync-living-docs` → commit. One slice
 per fresh session keeps context small and cheap.

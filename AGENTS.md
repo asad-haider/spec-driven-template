@@ -50,6 +50,8 @@ Repo skills enforce reading/verifying against the docs. Invoke the one that fits
 - **write-spec** — a backlog story needs a detailed spec (just-in-time).
 - **implement-slice** — before writing code for a slice.
 - **verify-slice** — before claiming done/passing or committing.
+- **review-slice** — independent read-only review in a context that did not write the work: spec mode before
+  implementing, implementation mode after verify-slice. Recommended per slice.
 - **write-adr** — a consequential decision arises: record it (MADR-lite, immutable, superseding).
 - **sync-living-docs** — a slice landed or a convention changed: route the fact to its one home; keep docs present-tense.
 

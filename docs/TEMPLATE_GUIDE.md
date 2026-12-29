@@ -27,8 +27,11 @@ clone → sync-agent-skills → /bootstrap-project (or /adopt-existing-project) 
    and generates an enforced `.claude/rules/<stack>-standards.md` (imperative `MUST`/`MUST NOT` directives,
    same shape as the built-in standards) plus runnable lint/type/test config. You approve each draft.
 3. **Per-slice loop**: `start-workstream` → `discover-feature` (if a new feature idea has no backlog row yet) →
-   `write-spec` (if the slice has none) → `implement-slice` →
-   `verify-slice` → `sync-living-docs` → commit. One slice per session keeps context small and cheap.
+   `write-spec` (if the slice has none) → `review-slice` (spec) → `implement-slice` → `verify-slice` →
+   `review-slice` (implementation) → `sync-living-docs` → commit. One slice per session keeps context small and
+   cheap. `review-slice` is recommended and runs in a context that did not write the work (a subagent or a
+   fresh session). Tests run in three tiers (testing-standards TST-RUN): the test file while implementing, the
+   slice gate once in `verify-slice`, and the full gate at epic, merge or acceptance boundaries.
 
 ## The two disciplines this template is strict about
 
