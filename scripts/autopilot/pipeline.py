@@ -68,9 +68,10 @@ class SlicePipeline:
             if verdict == PASS:
                 return
             if verdict == FLAG:
-                raise Parked(INPUT_REQUIRED, f"spec review flagged: {verdict_file}")
+                raise Parked(INPUT_REQUIRED, f"spec review flagged ({self.runner.display(verdict_file)})",
+                             verdict_file.read_text(encoding="utf-8"))
             if round_number == rounds:
-                raise Parked(DEFERRED, f"spec review not passing after {rounds} rounds: {verdict_file}")
+                raise Parked(DEFERRED, f"spec review not passing after {rounds} rounds ({self.runner.display(verdict_file)})")
             if verdict == FAIL:
                 self.runner.attempt("writer", "spec-fix", subject, {"findings_file": str(verdict_file)})
                 self.git.commit_all(f"docs(spec): address review of {subject.id}")
@@ -86,9 +87,10 @@ class SlicePipeline:
             if verdict == PASS:
                 return
             if verdict == FLAG:
-                raise Parked(INPUT_REQUIRED, f"code review flagged: {verdict_file}")
+                raise Parked(INPUT_REQUIRED, f"code review flagged ({self.runner.display(verdict_file)})",
+                             verdict_file.read_text(encoding="utf-8"))
             if round_number == rounds:
-                raise Parked(DEFERRED, f"code review not passing after {rounds} rounds: {verdict_file}")
+                raise Parked(DEFERRED, f"code review not passing after {rounds} rounds ({self.runner.display(verdict_file)})")
             if verdict == FAIL:
                 self._fix(item, subject, base, verdict_file)
                 gate_log = self._gate_until_green(item, subject, base)
@@ -161,7 +163,7 @@ class SlicePipeline:
             rulings.write_text(kept_rulings, encoding="utf-8")
         note = f"{parked.reason} (work kept on branch {ref})" if kept else parked.reason
         if parked.status == INPUT_REQUIRED:
-            append_attention(self.settings.autopilot_dir / "ATTENTION.md", item.id, note)
+            append_attention(self.settings.autopilot_dir / "ATTENTION.md", item.id, note, parked.details)
         self._finish(item, parked.status, note)
 
     def _finish(self, item: Slice, status: str, note: str) -> None:

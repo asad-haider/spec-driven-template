@@ -20,7 +20,7 @@ def main() -> int:
     call = _next_call(scenario_path, step)
     action = _action(scenario, step, header.get("SLICE_ID", ""), call)
     if action == "flag":
-        Path(header["FLAG_FILE"]).write_text("needs a human\n")
+        Path(header["FLAG_FILE"]).write_text("Decide between A and B.\n")
         return 0
     if action == "crash":
         return 3

@@ -72,7 +72,7 @@ class Acceptance:
 
     def _full_gate_slice(self, gate: GateResult) -> Slice:
         slice_id = self._next_full_gate_id()
-        notes = "; ".join(gate.findings) + f" (log: {gate.log_path})"
+        notes = "; ".join(gate.findings) + f" (log: {self.runner.display(gate.log_path)})"
         return Slice(id=slice_id, title=FULL_GATE_SLICE_TITLE, spec=self._spec_for(slice_id), notes=notes)
 
     def _next_full_gate_id(self) -> str:

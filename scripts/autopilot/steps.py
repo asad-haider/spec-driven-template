@@ -16,10 +16,11 @@ class CapsExceeded(RuntimeError):
 
 
 class Parked(Exception):
-    def __init__(self, status: str, reason: str):
+    def __init__(self, status: str, reason: str, details: str = ""):
         super().__init__(reason)
         self.status = status
         self.reason = reason
+        self.details = details
 
 
 @dataclass
@@ -69,13 +70,18 @@ class StepRunner:
         for try_number in range(1, tries + 1):
             run = self._run_once(role, step, subject, extra or {})
             self._restore_run_branch(step)
-            if self.flag_file(subject).is_file():
-                raise Parked(INPUT_REQUIRED, f"{step} flagged for a human: {self.flag_file(subject)}")
+            flag = self.flag_file(subject)
+            if flag.is_file():
+                details = flag.read_text(encoding="utf-8", errors="replace")
+                raise Parked(INPUT_REQUIRED, f"{step} flagged for a human ({self.display(flag)})", details)
             if run.ok:
                 return
             if try_number < tries:
                 self.git.discard_changes()
-        raise Parked(DEFERRED, f"agent step '{step}' failed {tries} times: {run.log_path}")
+        raise Parked(DEFERRED, f"agent step '{step}' failed {tries} times ({self.display(run.log_path)})")
+
+    def display(self, path: Path) -> str:
+        return str(path.relative_to(self.settings.root)) if path.is_relative_to(self.settings.root) else str(path)
 
     def check_caps(self) -> None:
         caps = self.settings.caps

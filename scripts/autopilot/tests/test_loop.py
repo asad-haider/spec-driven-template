@@ -89,9 +89,12 @@ class GateTest(LoopTestCase):
         self.assertIn("switched away from the run branch", self.row("A")["notes"])
         self.assertTrue(self.project.git("rev-parse", "--abbrev-ref", "HEAD").startswith("autopilot/"))
 
-    def test_flag_file_parks_the_slice_for_a_human(self):
+    def test_flag_parks_the_slice_and_copies_the_reason_into_attention(self):
         self.run_loop({"A": {"implement": "flag"}})
         self.assertEqual(self.status("A"), "input-required")
+        attention = (self.project.root / "docs/autopilot/ATTENTION.md").read_text()
+        self.assertIn("> Decide between A and B.", attention)
+        self.assertIn("(.autopilot/runs/", attention)
 
 
 class TimeoutTest(LoopTestCase):

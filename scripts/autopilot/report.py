@@ -7,11 +7,12 @@ ATTENTION_HEADER = "# Needs a human\n\nItems the autopilot parked for a decision
 REPORT_COLUMNS = ("Slice", "Status", "Fix attempts", "Review rounds", "Notes")
 
 
-def append_attention(path: Path, slice_id: str, note: str) -> None:
+def append_attention(path: Path, slice_id: str, note: str, details: str) -> None:
     if not path.is_file():
         path.write_text(ATTENTION_HEADER, encoding="utf-8")
+    quoted = "".join(f"  > {line}\n" for line in details.strip().splitlines())
     with path.open("a", encoding="utf-8") as handle:
-        handle.write(f"\n- {_timestamp()} **{slice_id}**: {note}\n")
+        handle.write(f"\n- {_timestamp()} **{slice_id}**: {note}\n{quoted}")
 
 
 def write_report(path: Path, queue: Queue, stop_reason: str, run_id: str, steps: int, hours: float) -> None:
