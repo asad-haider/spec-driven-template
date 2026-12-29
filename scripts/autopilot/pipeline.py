@@ -1,3 +1,4 @@
+import re
 from dataclasses import replace
 from pathlib import Path
 
@@ -13,6 +14,8 @@ ALWAYS_PROTECTED = ("docs/autopilot/queue.json", "docs/autopilot/POLICY.md", "do
 RULINGS_FILE = "RULINGS.md"
 SPEC_GATE_LABEL = "spec Verification block"
 CAPS_STOP_NOTE = "run stopped by a cap before this slice finished"
+SPEC_STATUS_LINE = re.compile(r"^\*\*Status:\*\*.*$", re.MULTILINE)
+SPEC_STATUS_DONE = "**Status:** done"
 
 
 class MissingVerificationBlock(ValueError):
@@ -42,7 +45,14 @@ class SlicePipeline:
         except CapsExceeded:
             self._park(item, start, Parked(TODO, CAPS_STOP_NOTE))
             raise
+        self._mark_spec_done(subject)
         self._finish(item, DONE, "")
+
+    def _mark_spec_done(self, subject: Subject) -> None:
+        spec = self._spec_path(subject)
+        if spec.is_file():
+            spec.write_text(SPEC_STATUS_LINE.sub(SPEC_STATUS_DONE, spec.read_text(encoding="utf-8"), count=1),
+                            encoding="utf-8")
 
     def _build(self, item: Slice, subject: Subject) -> None:
         self._ensure_spec(subject)

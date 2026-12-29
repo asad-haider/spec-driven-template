@@ -59,7 +59,7 @@ def _write_spec(header: dict[str, str], action: str) -> None:
     spec = Path(header["SPEC"])
     spec.parent.mkdir(parents=True, exist_ok=True)
     spec.write_text(
-        f"# {slice_id}\n\n### Verification commands\n\n```bash\n# slice gate\n"
+        f"# {slice_id}\n\n**Status:** approved\n\n### Verification commands\n\n```bash\n# slice gate\n"
         f'head -1 src/{slice_id}.txt | grep -qx ok\n```\n\n### Files to touch\n\n- `src/{slice_id}.txt`\n'
     )
     _commit(f"docs(spec): {slice_id}")

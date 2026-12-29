@@ -41,6 +41,10 @@ class HappyPathTest(LoopTestCase):
         self.assertTrue(self.tracked("src/A.txt"))
         self.assertIn("Stop reason: **" + STOP_COMPLETE, (self.project.root / "docs/autopilot/REPORT.md").read_text())
 
+    def test_marks_the_spec_done_when_the_slice_is_done(self):
+        self.run_loop({})
+        self.assertIn("**Status:** done\n", self.project.git("show", "HEAD:docs/specs/A.md"))
+
     def test_runs_on_its_own_branch_unless_resuming_an_autopilot_branch(self):
         cases = {"main": "autopilot/2", "feature/work": "autopilot/2", "autopilot/earlier": "autopilot/earlier"}
         for start, expected_prefix in cases.items():
