@@ -1,0 +1,67 @@
+:root {
+  --bg-1: #0b1020;
+  --bg-2: #111a33;
+  --panel: rgba(22, 32, 60, 0.55);
+  --panel-border: rgba(120, 140, 200, 0.18);
+  --chip: #141d38;
+  --chip-border: rgba(120, 140, 200, 0.22);
+  --text: #e8ecf8;
+  --muted: #9aa4c2;
+  --accent-blue: #7aa2ff;
+  --accent-teal: #3ee0b8;
+  --sans: "Helvetica Neue", -apple-system, "SF Pro Display", Arial, sans-serif;
+  --mono: "SF Mono", Menlo, Monaco, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 100% 0%, rgba(60, 80, 140, 0.35), transparent 60%),
+    radial-gradient(700px 500px at 0% 100%, rgba(30, 110, 110, 0.25), transparent 60%),
+    linear-gradient(160deg, var(--bg-2), var(--bg-1));
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(140, 160, 220, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 160, 220, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.title { font-weight: 700; letter-spacing: -0.03em; }
+.title .grad {
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tagline { color: var(--muted); }
+.tagline b { color: var(--text); }
+
+.chips { display: flex; align-items: center; justify-content: center; }
+.chip {
+  font-family: var(--mono);
+  font-weight: 700;
+  background: var(--chip);
+  border: 1.5px solid var(--chip-border);
+  border-radius: 12px;
+  white-space: nowrap;
+}
+.chip.gate { border-color: var(--accent-teal); }
+.chip.review { border-color: var(--accent-blue); }
+.arrow { color: var(--muted); font-family: var(--mono); }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent-teal);
+  letter-spacing: 0.18em;
+}

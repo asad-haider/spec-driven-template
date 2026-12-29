@@ -51,7 +51,8 @@ specs (those come just-in-time via `write-spec`). Fill the root `AGENTS.md` "Wha
 ## Close
 
 Point the human at `setup-best-practices` as the next step, then the per-slice loop (`start-workstream` →
-`discover-feature` (new idea) → `write-spec` → `implement-slice` → `verify-slice` → `sync-living-docs` → commit).
+`discover-feature` (new idea) → `write-spec` → `review-slice` (spec) → `implement-slice` → `verify-slice` →
+`review-slice` (implementation) → `sync-living-docs` → commit).
 
 ## Guardrails
 

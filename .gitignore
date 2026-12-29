@@ -46,3 +46,6 @@ plan.md
 /.superpowers/
 # This template's own design + build plan — kept for context, never committed.
 /docs/superpowers/
+
+# --- Autopilot run artifacts (agent logs, verdicts); the driver commits only docs/autopilot/ ---
+/.autopilot/

@@ -14,10 +14,11 @@ A slice is done only when ALL of these hold. "I edited the files" is NOT done.
    tests extended rather than duplicated; slow tests consolidated by journey. Contract records re-validate.
 5. **AC-traceability + anti-sprawl gate passed.** Every test maps to exactly one named behaviour; no test
    duplicates existing coverage; no uncovered named behaviour remains.
-6. **Verification commands pass.** The spec's own Verification block was run and every command passed — report
-   the actual output.
-7. **Checks run.** Lint + type + test all pass. Any check that could not run is reported with the reason, never
-   silently skipped.
+6. **Slice gate passed, once.** The spec's Verification block ran after the last code edit and every command
+   passed (testing-standards TST-082); report the actual output. Any check that could not run is reported with
+   the reason, never silently skipped.
+7. **Full gate run when triggered.** If the slice touches a full-gate trigger (TST-083), the full gate ran and
+   passed; otherwise it is left to the epic, merge or acceptance boundary, and the report says so.
 8. **No fabrication / honesty held.** No invented values; failures are visible, not swallowed.
 9. **Living docs synced — present-tense.** Facts a fresh agent needs are routed to their single home via
    `sync-living-docs`; AGENTS.md/README/architecture read as present state, with no changelog/backlog lines.
@@ -25,5 +26,8 @@ A slice is done only when ALL of these hold. "I edited the files" is NOT done.
 11. **Evidence reported.** State what changed, what was verified (with output), what was skipped, and known
     limitations. Never claim "passing" without the command output.
 12. **Committed.** A completed, verified slice is committed before the next begins.
+
+When the slice is reviewed with `review-slice` (recommended), its implementation verdict is PASS before the
+commit.
 
 If any item fails, the slice is not done — fix it or surface the blocker. Do not report success.

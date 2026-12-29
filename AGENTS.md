@@ -50,6 +50,10 @@ Repo skills enforce reading/verifying against the docs. Invoke the one that fits
 - **write-spec** — a backlog story needs a detailed spec (just-in-time).
 - **implement-slice** — before writing code for a slice.
 - **verify-slice** — before claiming done/passing or committing.
+- **review-slice** — independent read-only review in a context that did not write the work: spec mode before
+  implementing, implementation mode after verify-slice. Recommended per slice.
+- **plan-autopilot** — once, human present, before an unattended run: discovery for every epic, assumption
+  red-team, acceptance profile, then `docs/autopilot/` POLICY + config + queue for `scripts/autopilot/`.
 - **write-adr** — a consequential decision arises: record it (MADR-lite, immutable, superseding).
 - **sync-living-docs** — a slice landed or a convention changed: route the fact to its one home; keep docs present-tense.
 
@@ -69,7 +73,8 @@ spec-standards, adr-standards, agents-md-standards, definition-of-done. Per-stac
 
 ## Build / test / lint
 
-<!-- bootstrap/setup-best-practices: fill with the exact commands once the stack is chosen.
+<!-- bootstrap/setup-best-practices: fill with the exact commands once the stack is chosen, including the four
+test tiers (testing-standards TST-087): one test file · affected tests · slice gate · full gate.
 "Done" for a slice = its spec's Verification commands all pass. -->
 
 ## Decisions

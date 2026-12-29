@@ -27,8 +27,19 @@ clone → sync-agent-skills → /bootstrap-project (or /adopt-existing-project) 
    and generates an enforced `.claude/rules/<stack>-standards.md` (imperative `MUST`/`MUST NOT` directives,
    same shape as the built-in standards) plus runnable lint/type/test config. You approve each draft.
 3. **Per-slice loop**: `start-workstream` → `discover-feature` (if a new feature idea has no backlog row yet) →
-   `write-spec` (if the slice has none) → `implement-slice` →
-   `verify-slice` → `sync-living-docs` → commit. One slice per session keeps context small and cheap.
+   `write-spec` (if the slice has none) → `review-slice` (spec) → `implement-slice` → `verify-slice` →
+   `review-slice` (implementation) → `sync-living-docs` → commit. One slice per session keeps context small and
+   cheap. `review-slice` is recommended and runs in a context that did not write the work (a subagent or a
+   fresh session). Tests run in three tiers (testing-standards TST-RUN): the test file while implementing, the
+   slice gate once in `verify-slice`, and the full gate at epic, merge or acceptance boundaries.
+
+4. **Autopilot (optional)**: `plan-autopilot` front-loads every question (discovery per epic, an assumption
+   red-team, the acceptance profile) and writes `docs/autopilot/`. `scripts/autopilot/autopilot.py run` then
+   drives the per-slice loop unattended: the driver, not a model, picks slices, runs each step in a fresh CLI
+   session, re-runs the spec's Verification block itself, rejects empty or test-deleting changes, requires a
+   `review-slice` PASS, retries a bounded number of times, and parks what it cannot finish. An acceptance pass
+   audits the finished work after every build round, parked slices or not; the run is complete only when every
+   slice is done and acceptance finds no gaps (or a cap is hit).
 
 ## The two disciplines this template is strict about
 

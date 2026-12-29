@@ -39,7 +39,11 @@ research, not memory.
 ## After all elements
 
 - Add each new rule file to the `.claude/rules/README.md` index table.
-- Fill the Build/test/lint section of the root `AGENTS.md` with the exact commands (via `sync-living-docs`).
+- Fill the Build/test/lint section of the root `AGENTS.md` with the exact commands (via `sync-living-docs`),
+  including the four test tiers testing-standards TST-087 names: one test file, affected tests, slice gate,
+  full gate. Research the stack's affected-test selection (for example a changed/related mode of the test
+  runner); where none exists, the affected command is the unit suite. Prefer quiet, fail-fast reporters (TST-086).
 - Confirm `opencode.jsonc`'s `.claude/rules/*.md` glob picks up the new files.
 
-Done when every stack element has an approved `<stack>-standards.md` + runnable tooling, and the commands work.
+Done when every stack element has an approved `<stack>-standards.md` + runnable tooling, and the four test-tier
+commands work.

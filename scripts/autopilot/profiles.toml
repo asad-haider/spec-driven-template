@@ -1,0 +1,22 @@
+[opencode]
+command = ["opencode", "run", "--format", "json", "--auto", "--archived"]
+model_args = ["--model", "{model}"]
+
+[claude]
+command = ["claude", "-p", "--output-format", "json", "--permission-mode", "bypassPermissions"]
+model_args = ["--model", "{model}"]
+
+[codex]
+command = ["codex", "exec", "--json", "--sandbox", "workspace-write"]
+model_args = ["-m", "{model}"]
+
+[pi]
+# --approve: pi -p silently skips untrusted project-local skills (.agents/skills) without it.
+command = ["pi", "-p", "--mode", "json", "--no-session", "--approve"]
+model_args = ["--model", "{model}"]
+
+[gemini]
+command = ["gemini", "--yolo"]
+prompt_flag = "-p"
+model_args = ["--model", "{model}"]
+verified = false
