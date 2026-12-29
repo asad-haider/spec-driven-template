@@ -41,11 +41,11 @@ def run_agent(profile: Profile, prompt: str, model: str | None, cwd: Path,
               timeout_minutes: float, log_path: Path) -> AgentRun:
     log_path.parent.mkdir(parents=True, exist_ok=True)
     prompt_file = log_path.with_suffix(".prompt.md")
-    prompt_file.write_text(prompt, encoding="utf-8")
+    prompt_file.write_text(prompt, encoding="utf-8", newline="\n")
     stdin_text = prompt if profile.prompt == PROMPT_ON_STDIN else None
     argument = prompt_argument(prompt, prompt_file, resolve_executable(profile.command[0]))
     started = time.monotonic()
-    with log_path.open("w", encoding="utf-8") as log:
+    with log_path.open("w", encoding="utf-8", newline="\n") as log:
         result = run_in_group(build_command(profile, argument, model), cwd, log,
                               timeout_minutes * SECONDS_PER_MINUTE, stdin_text)
     return AgentRun(result.ok, result.timed_out, time.monotonic() - started, log_path)

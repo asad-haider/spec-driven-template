@@ -9,7 +9,7 @@ from settings import load_settings
 
 FAKE_AGENT = Path(__file__).resolve().parent / "fake_agent.py"
 PROFILES = Path(__file__).resolve().parents[1] / "profiles.toml"
-FAKE_PROFILE = f"[profiles.fake]\ncommand = ['{sys.executable}', '{FAKE_AGENT}']\n"
+FAKE_PROFILE = f"[profiles.fake]\ncommand = [{json.dumps(sys.executable)}, {json.dumps(str(FAKE_AGENT))}]\n"
 ROLES_ON_FAKE = "[roles]\n" + "".join(
     f'{role} = "fake"\n' for role in ("writer", "spec_reviewer", "implementer", "code_reviewer", "acceptance")
 )
@@ -51,16 +51,20 @@ class FakeProject:
         autopilot = self.root / "docs" / "autopilot"
         autopilot.mkdir(parents=True)
         (self.root / "tests").mkdir()
-        (self.root / "tests" / "existing_test.py").write_text("def test_existing():\n    assert True\n")
-        (self.root / ".gitignore").write_text("/.autopilot/\n")
-        (autopilot / "POLICY.md").write_text("# Policy\n")
-        (autopilot / "queue.json").write_text(json.dumps({"version": QUEUE_VERSION, "slices": rows}))
+        _write(self.root / "tests" / "existing_test.py", "def test_existing():\n    assert True\n")
+        _write(self.root / ".gitignore", "/.autopilot/\n")
+        _write(autopilot / "POLICY.md", "# Policy\n")
+        _write(autopilot / "queue.json", json.dumps({"version": QUEUE_VERSION, "slices": rows}))
         timeout = "" if "step_timeout_minutes" in run_options else "step_timeout_minutes = 1"
         config = f"[run]\n{timeout}\n{run_options}\n{ROLES_ON_FAKE}\n[gates]\n{gates}\n{FAKE_PROFILE}"
-        (autopilot / "config.toml").write_text(config)
+        _write(autopilot / "config.toml", config)
         self.git("init", "-q", "-b", "main")
         self.git("config", "core.autocrlf", "false")
         self.git("config", "user.email", "autopilot@example.com")
         self.git("config", "user.name", "autopilot test")
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "seed")
+
+
+def _write(path: Path, text: str) -> None:
+    path.write_text(text, encoding="utf-8", newline="\n")

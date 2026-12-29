@@ -58,7 +58,7 @@ def tamper_findings(changed: list[str], deleted: list[str], gates: Gates) -> lis
 def run_scripts(scripts: list[LabelledScript], cwd: Path, log_path: Path, timeout_minutes: int) -> GateResult:
     log_path.parent.mkdir(parents=True, exist_ok=True)
     bash = find_bash()
-    with log_path.open("w", encoding="utf-8") as log:
+    with log_path.open("w", encoding="utf-8", newline="\n") as log:
         if bash is None:
             log.write(f"{BASH_MISSING}\n")
             return GateResult([BASH_MISSING], log_path)

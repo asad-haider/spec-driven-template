@@ -52,7 +52,7 @@ class Queue:
 
     def save(self) -> None:
         payload = {"version": QUEUE_VERSION, "slices": [asdict(item) for item in self.slices]}
-        self.path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        self.path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def load_queue(path: Path) -> Queue:

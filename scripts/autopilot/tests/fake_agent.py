@@ -12,7 +12,7 @@ HEADER_KEYS = ("STEP", "SLICE_ID", "SPEC", "VERDICT_FILE", "FLAG_FILE", "FINDING
 
 
 def main() -> int:
-    prompt = sys.stdin.read() if len(sys.argv) < 2 else sys.argv[-1]
+    prompt = sys.stdin.buffer.read().decode("utf-8") if len(sys.argv) < 2 else sys.argv[-1]
     header = _header(prompt)
     scenario_path = Path(os.environ["FAKE_SCENARIO"])
     scenario = json.loads(scenario_path.read_text(encoding="utf-8"))
