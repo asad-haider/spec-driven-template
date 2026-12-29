@@ -11,7 +11,8 @@ command = ["codex", "exec", "--json", "--sandbox", "workspace-write"]
 model_args = ["-m", "{model}"]
 
 [pi]
-command = ["pi", "-p", "--mode", "json", "--no-session"]
+# --approve: pi -p silently skips untrusted project-local skills (.agents/skills) without it.
+command = ["pi", "-p", "--mode", "json", "--no-session", "--approve"]
 model_args = ["--model", "{model}"]
 
 [gemini]
