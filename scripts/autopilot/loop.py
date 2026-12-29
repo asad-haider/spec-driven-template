@@ -12,11 +12,10 @@ from report import write_report
 from settings import Settings
 from steps import CapsExceeded, RunState, StepRunner
 
-PROTECTED_BRANCHES = ("main", "master")
 RUN_ARTIFACTS_PROBE = ".autopilot/probe"
 PLACEHOLDER = re.compile(r"<[a-z][^<>\n]*>")
 STOP_COMPLETE = "complete: every slice done, acceptance clean"
-STOP_PARKED = "stopped: slices parked (see table and ATTENTION.md)"
+STOP_PARKED = "stopped: slices parked (see ATTENTION.md); acceptance clean for the finished work"
 STOP_ACCEPTANCE_FLAGGED = "stopped: acceptance flagged for a human"
 STOP_ACCEPTANCE_UNRESOLVED = "stopped: acceptance rounds exhausted with gaps open"
 STOP_CAPS = "stopped: run cap reached"
@@ -80,13 +79,11 @@ def _loop(settings: Settings, queue: Queue, git: Git, runner: StepRunner) -> str
     last_problem = ""
     for _ in range(settings.caps.max_acceptance_rounds):
         _build_ready_slices(queue, pipeline)
-        if not queue.all_done():
-            return STOP_PARKED
         result = acceptance.run()
         if result.flagged:
             return f"{STOP_ACCEPTANCE_FLAGGED}: {result.flagged}"
         if result.clean:
-            return STOP_COMPLETE
+            return STOP_COMPLETE if queue.all_done() else STOP_PARKED
         last_problem = result.error or f"{len(result.added)} gap(s) queued"
         if result.added:
             queue.add(result.added)
@@ -104,7 +101,7 @@ def _build_ready_slices(queue: Queue, pipeline: SlicePipeline) -> None:
 
 
 def _ensure_run_branch(git: Git, prefix: str, run_id: str) -> None:
-    if git.branch() in PROTECTED_BRANCHES:
+    if not git.branch().startswith(prefix):
         git.create_branch(f"{prefix}{run_id}")
 
 

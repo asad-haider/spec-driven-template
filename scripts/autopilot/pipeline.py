@@ -162,8 +162,7 @@ class SlicePipeline:
         if kept_rulings is not None:
             rulings.write_text(kept_rulings, encoding="utf-8")
         note = f"{parked.reason} (work kept on branch {ref})" if kept else parked.reason
-        if parked.status == INPUT_REQUIRED:
-            append_attention(self.settings.autopilot_dir / "ATTENTION.md", item.id, note, parked.details)
+        append_attention(self.settings.autopilot_dir / "ATTENTION.md", item.id, note, parked.details)
         self._finish(item, parked.status, note)
 
     def _finish(self, item: Slice, status: str, note: str) -> None:

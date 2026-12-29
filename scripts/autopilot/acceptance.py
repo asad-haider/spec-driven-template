@@ -4,11 +4,12 @@ from pathlib import Path
 
 from gates import GateResult, run_scripts
 from gitops import Git
-from queue_store import INPUT_REQUIRED, Queue, QueueError, Slice, parse_slice, validate_slices
+from queue_store import DONE, INPUT_REQUIRED, Queue, QueueError, Slice, parse_slice, validate_slices
 from settings import Settings
 from steps import Parked, StepRunner, Subject
 
 ACCEPTANCE_ID = "ACCEPTANCE"
+NONE_UNFINISHED = "none"
 FULL_GATE_SLICE_PREFIX = "ACCEPT-"
 FULL_GATE_SLICE_TITLE = "Make the full gate pass"
 Gap = dict[str, object]
@@ -39,7 +40,7 @@ class Acceptance:
         gaps_file = self.runner.new_file(subject, "gaps", ".json")
         try:
             self.runner.attempt("acceptance", "acceptance", subject, {
-                "gate_log": str(gate.log_path), "gaps_file": str(gaps_file),
+                "gate_log": str(gate.log_path), "gaps_file": str(gaps_file), "parked": self._unfinished(),
             })
         except Parked as parked:
             if parked.status == INPUT_REQUIRED:
@@ -53,6 +54,10 @@ class Acceptance:
         if not gate.ok and not added:
             added = [self._full_gate_slice(gate)]
         return AcceptanceResult(clean=gate.ok and not added, added=added)
+
+    def _unfinished(self) -> str:
+        unfinished = [f"{item.id} ({item.status})" for item in self.queue.slices if item.status != DONE]
+        return ", ".join(unfinished) or NONE_UNFINISHED
 
     def _full_gate(self, subject: Subject) -> GateResult:
         self.runner.check_caps()

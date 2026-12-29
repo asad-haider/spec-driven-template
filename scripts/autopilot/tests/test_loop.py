@@ -41,9 +41,17 @@ class HappyPathTest(LoopTestCase):
         self.assertTrue(self.tracked("src/A.txt"))
         self.assertIn("Stop reason: **" + STOP_COMPLETE, (self.project.root / "docs/autopilot/REPORT.md").read_text())
 
-    def test_runs_on_a_new_branch_when_started_on_main(self):
-        self.run_loop({})
-        self.assertTrue(self.project.git("rev-parse", "--abbrev-ref", "HEAD").startswith("autopilot/"))
+    def test_runs_on_its_own_branch_unless_resuming_an_autopilot_branch(self):
+        cases = {"main": "autopilot/2", "feature/work": "autopilot/2", "autopilot/earlier": "autopilot/earlier"}
+        for start, expected_prefix in cases.items():
+            with self.subTest(start=start):
+                self.setUp()
+                if start != "main":
+                    self.project.git("switch", "-q", "-c", start)
+                self.run_loop({})
+                self.assertTrue(self.project.git("rev-parse", "--abbrev-ref", "HEAD").startswith(expected_prefix))
+                if not start.startswith(expected_prefix):
+                    self.assertNotIn("feat: A", self.project.git("log", "--format=%s", start))
 
 
 class GateTest(LoopTestCase):
@@ -132,6 +140,7 @@ class ReviewTest(LoopTestCase):
         self.run_loop({"A": {"code-review": "FAIL"}})
         self.assertEqual(self.status("A"), "deferred")
         self.assertEqual(self.row("A")["review_rounds"], 3)
+        self.assertIn("**A**: code review not passing", (self.project.root / "docs/autopilot/ATTENTION.md").read_text())
 
 
 class AcceptanceTest(LoopTestCase):
@@ -151,6 +160,18 @@ class AcceptanceTest(LoopTestCase):
                 stop = self.run_loop({"ACCEPTANCE": {"acceptance": gaps}})
                 self.assertTrue(stop.startswith(STOP_ACCEPTANCE_UNRESOLVED))
                 self.assertIn(reason, stop)
+
+
+class AcceptanceWithParkedSlicesTest(LoopTestCase):
+    rows = [slice_row("A"), slice_row("C")]
+
+    def test_acceptance_still_audits_the_done_work_and_is_told_what_is_parked(self):
+        gaps = '[{"id": "D", "title": "missing journey", "deps": ["C"]}]'
+        stop = self.run_loop({"A": {"code-review": "FAIL"}, "ACCEPTANCE": {"acceptance": [gaps, "[]"]}})
+        self.assertEqual(stop, STOP_PARKED)
+        self.assertEqual([self.status("A"), self.status("C"), self.status("D")], ["deferred", "done", "done"])
+        parked_seen = sorted((self.project.root / ".autopilot/runs").glob("*/ACCEPTANCE/*.parked"))
+        self.assertIn("A", parked_seen[0].read_text())
 
 
 class FailingFullGateTest(LoopTestCase):

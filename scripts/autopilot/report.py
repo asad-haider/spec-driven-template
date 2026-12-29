@@ -3,7 +3,7 @@ from pathlib import Path
 
 from queue_store import Queue
 
-ATTENTION_HEADER = "# Needs a human\n\nItems the autopilot parked for a decision. Resolve each, then set the slice back to `todo`.\n"
+ATTENTION_HEADER = "# Needs a human\n\nItems the autopilot parked: a flag needs a decision, a deferred slice ran out of attempts. Resolve each, then set the slice back to `todo`.\n"
 REPORT_COLUMNS = ("Slice", "Status", "Fix attempts", "Review rounds", "Notes")
 
 

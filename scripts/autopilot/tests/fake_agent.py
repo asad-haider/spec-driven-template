@@ -8,7 +8,7 @@ from pathlib import Path
 HANG_SECONDS = 30
 
 DEFAULT_ACTIONS = {"spec-review": "PASS", "code-review": "PASS", "acceptance": "[]"}
-HEADER_KEYS = ("STEP", "SLICE_ID", "SPEC", "VERDICT_FILE", "FLAG_FILE", "FINDINGS_FILE", "GAPS_FILE")
+HEADER_KEYS = ("STEP", "SLICE_ID", "SPEC", "VERDICT_FILE", "FLAG_FILE", "FINDINGS_FILE", "GAPS_FILE", "PARKED")
 
 
 def main() -> int:
@@ -108,7 +108,9 @@ def _fix(header: dict[str, str], action: str) -> None:
 
 
 def _acceptance(header: dict[str, str], action: str) -> None:
-    Path(header["GAPS_FILE"]).write_text(action)
+    gaps_file = Path(header["GAPS_FILE"])
+    gaps_file.with_suffix(".parked").write_text(header.get("PARKED", ""))
+    gaps_file.write_text(action)
 
 
 def _commit(message: str) -> None:

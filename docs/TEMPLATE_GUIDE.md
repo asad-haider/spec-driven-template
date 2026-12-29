@@ -37,8 +37,9 @@ clone → sync-agent-skills → /bootstrap-project (or /adopt-existing-project) 
    red-team, the acceptance profile) and writes `docs/autopilot/`. `scripts/autopilot/autopilot.py run` then
    drives the per-slice loop unattended: the driver, not a model, picks slices, runs each step in a fresh CLI
    session, re-runs the spec's Verification block itself, rejects empty or test-deleting changes, requires a
-   `review-slice` PASS, retries a bounded number of times, parks what it cannot finish, and stops only when
-   every slice is done and the acceptance pass finds no gaps (or a cap is hit).
+   `review-slice` PASS, retries a bounded number of times, and parks what it cannot finish. An acceptance pass
+   audits the finished work after every build round, parked slices or not; the run is complete only when every
+   slice is done and acceptance finds no gaps (or a cap is hit).
 
 ## The two disciplines this template is strict about
 
