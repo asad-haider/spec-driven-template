@@ -148,7 +148,7 @@ Windows); the driver's own tests run with `cd scripts/autopilot && python3 -m un
 
 ## How it works
 
-<img src=".github/assets/workflow.png" alt="Once per project: bootstrap or adopt, then setup-best-practices. Every slice: write-spec, implement, verify, sync-docs, commit. The optional review-slice step reviews the spec before implementing and the code after verifying." width="100%">
+<img src=".github/assets/workflow.png" alt="Once per project: bootstrap or adopt, setup-best-practices, and optionally plan-autopilot. Every slice in a fresh session: write-spec, review the spec, implement, verify once, review the code, commit." width="100%">
 
 ```
 clone → sync-agent-skills → /bootstrap-project (or /adopt-existing-project) → /setup-best-practices → per-slice loop

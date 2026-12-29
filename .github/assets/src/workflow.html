@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { width: 1600px; height: 900px; padding: 72px 80px 64px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; }
+  .title { font-size: 54px; }
+  .tagline { font-size: 23px; margin-top: 14px; }
+  .tools { text-align: right; font-size: 20px; color: var(--muted); line-height: 1.3; }
+  .tools b { color: var(--text); }
+  main { display: grid; grid-template-columns: 550px 1fr; gap: 36px; margin-top: 46px; height: 620px; }
+  .panel { background: var(--panel); border: 1.5px solid var(--panel-border); border-radius: 22px; padding: 34px 36px; display: flex; flex-direction: column; }
+  .eyebrow { font-size: 16px; }
+  h2 { font-size: 30px; font-weight: 700; margin-top: 12px; letter-spacing: -0.01em; }
+  .steps { margin-top: 26px; display: flex; flex-direction: column; gap: 17px; }
+  .step { display: grid; grid-template-columns: 34px 1fr; gap: 16px; }
+  .num { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, var(--accent-blue), var(--accent-teal)); color: #0b1020; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .num.optional { background: transparent; border: 1.5px dashed var(--accent-teal); color: var(--accent-teal); }
+  .cmd { font-family: var(--mono); font-weight: 700; font-size: 21px; }
+  .desc { color: var(--muted); font-size: 16px; line-height: 1.45; margin-top: 4px; }
+  .optional-tag { font-family: var(--sans); font-weight: 400; font-size: 14px; color: var(--accent-teal); border: 1px solid var(--accent-teal); border-radius: 6px; padding: 1px 7px; margin-left: 6px; vertical-align: 3px; }
+  .or { font-family: var(--mono); color: var(--muted); font-size: 14px; margin: -6px 0 -8px 50px; }
+  .foot { margin-top: auto; padding-top: 18px; border-top: 1px dashed var(--panel-border); color: var(--muted); font-size: 17px; }
+  .loop { display: flex; align-items: stretch; gap: 8px; margin-top: 30px; }
+  .box { flex: 1; min-width: 0; background: var(--chip); border: 1.5px solid var(--chip-border); border-radius: 14px; padding: 18px 8px; text-align: center; }
+  .box.gate { border-color: var(--accent-teal); box-shadow: 0 0 24px rgba(62, 224, 184, 0.12); }
+  .box.review { border-color: var(--accent-blue); box-shadow: 0 0 24px rgba(122, 162, 255, 0.12); }
+  .box .name { font-family: var(--mono); font-weight: 700; font-size: 16px; white-space: nowrap; }
+  .box .what { color: var(--muted); font-size: 14px; line-height: 1.35; margin-top: 9px; }
+  .loop .arrow { align-self: center; color: var(--accent-blue); font-size: 18px; }
+  .notes { margin-top: 26px; font-family: var(--mono); color: var(--muted); font-size: 14.5px; line-height: 1.9; text-align: center; }
+  .notes b { color: var(--accent-teal); }
+  .checks { margin-top: auto; padding-top: 22px; border-top: 1px dashed var(--panel-border); display: grid; grid-template-columns: 1fr 1fr; gap: 12px 30px; font-size: 18px; }
+  .checks span::before { content: "✓"; color: var(--accent-teal); font-weight: 700; margin-right: 10px; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="title">Spec-Driven <span class="grad">Template</span></div>
+      <div class="tagline">Clone it, answer the interview, then build one verified slice at a time.</div>
+    </div>
+    <div class="tools">Claude Code · Codex · OpenCode<br><b>MIT · no CLI to install</b></div>
+  </header>
+  <main>
+    <section class="panel">
+      <div class="eyebrow">ONCE PER PROJECT</div>
+      <h2>Set up the guardrails</h2>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div><div class="cmd">/bootstrap-project</div><div class="desc">Interviews you, researches a stack, records it as ADR-0001, scaffolds to fit.</div></div></div>
+        <div class="or">or, for existing code</div>
+        <div class="step"><div class="num">1</div><div><div class="cmd">/adopt-existing-project</div><div class="desc">Read-only survey → baseline docs from evidence. No retro-specs.</div></div></div>
+        <div class="step"><div class="num">2</div><div><div class="cmd">/setup-best-practices</div><div class="desc">Researches your stack → enforced rules, real lint / type / test config and the test-tier commands.</div></div></div>
+        <div class="step"><div class="num optional">3</div><div><div class="cmd">/plan-autopilot <span class="optional-tag">optional</span></div><div class="desc">Asks every open question up front, then a script runs the loop unattended.</div></div></div>
+      </div>
+      <div class="foot">You approve each phase before the next one starts.</div>
+    </section>
+    <section class="panel">
+      <div class="eyebrow">EVERY SLICE · FRESH SESSION</div>
+      <h2>The build loop</h2>
+      <div class="loop">
+        <div class="box"><div class="name">write-spec</div><div class="what">ACs + tests named in the verification</div></div>
+        <div class="arrow">→</div>
+        <div class="box review"><div class="name">review</div><div class="what">spec: gaps, assumptions, edge cases</div></div>
+        <div class="arrow">→</div>
+        <div class="box"><div class="name">implement</div><div class="what">red → green, one test file at a time</div></div>
+        <div class="arrow">→</div>
+        <div class="box gate"><div class="name">verify</div><div class="what">slice gate runs once = done</div></div>
+        <div class="arrow">→</div>
+        <div class="box review"><div class="name">review</div><div class="what">code: every AC, then quality</div></div>
+        <div class="arrow">→</div>
+        <div class="box"><div class="name">commit</div><div class="what">with the Verified evidence</div></div>
+      </div>
+      <div class="notes">
+        verify or review fails → fix it or flag it, never "done"<br>
+        full suite · e2e · build run at epic, merge and acceptance boundaries<br>
+        ↺ next slice starts in a fresh session · <b>small context, low token cost</b>
+      </div>
+      <div class="checks">
+        <span>One test per named behaviour</span><span>Each check runs once per slice</span>
+        <span>No what-comments</span><span>Files under 300 lines</span>
+        <span>Decisions live in ADRs</span><span>Out-of-scope is written down</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
