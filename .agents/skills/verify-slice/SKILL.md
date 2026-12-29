@@ -31,8 +31,9 @@ changes after the gate (TST-085). Then run it once:
    triggered".
 3. Contract re-validation: any emitted inter-component record validates against `packages/` schemas.
 
-A check that already fails at the slice's starting commit (pre-existing lint debt, a broken suite): run it there
-once, and report it as `pre-existing: <n> at base, <n> now` instead of PASS/FAIL.
+A check that FAILS now and that you believe failed before this slice (lint debt, a broken suite): run it once at
+the slice's starting commit and report `pre-existing: <n> at base, <n> now` in the tool's own unit, instead of
+PASS/FAIL. A passing check needs no baseline.
 
 Report each as PASS/FAIL with the output (failure excerpt + summary for long logs). A check you could not run is
 reported with the reason, never silently skipped, never assumed. A check that already passed on the current
@@ -89,3 +90,5 @@ background work idempotent (run twice → no duplicates), no secrets staged, cod
 - "I edited the files so it's done" → editing ≠ verified.
 - Skipping a check and not mentioning it → forbidden; report every skip.
 - "Run everything again to be sure" on an unchanged tree → cite the passing output instead.
+- "One more refactor now the gate is green" → refactor before the gate; after it, change code only to fix a
+  failure.

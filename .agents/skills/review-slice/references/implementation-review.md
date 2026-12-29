@@ -27,7 +27,8 @@ a stub (TST-013). Then report:
 - **Misunderstood:** implemented, but different from the AC text. Quote the AC.
 - **Extra:** behaviour the spec did not ask for.
 - **Edge cases & failure behaviour:** each listed item is handled and tested.
-- **Out of scope:** honoured.
+- **Out of scope:** honoured. Out of scope means "do not build", never "do not check": adjacent invariants
+  (money, credits, quotas, permissions, stored data) still hold on every new path.
 
 Gap lens, the misses that most often ship:
 
@@ -40,6 +41,9 @@ Gap lens, the misses that most often ship:
   they should be.
 - **Caching and pagination.** Cache keys include every varying input (page, user, locale, filters).
 - **Idempotency.** A retry or double submit creates no duplicate.
+- **Side-effect ordering.** A new rejection, early return, or failure path runs before any charge, credit or
+  quota deduction, counter, email, or write it should prevent, or the side effect is undone on that path.
+  Trace each new failure path against the side effects already on the request path.
 - **Wiring.** New code is reachable: imported, routed, registered, rendered.
 - **Build-only paths.** Code that runs only in the production build or another rendering mode is covered by
   the full gate (TST-083).

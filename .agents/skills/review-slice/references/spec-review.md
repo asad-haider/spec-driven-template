@@ -32,8 +32,10 @@ Verification block proves it was built.
    persisted or logged.
 6. **UI states** (when there is UI): loading, empty with a next action, error, success, disabled; what survives
    refetch, remount, and navigation.
-7. **Data integrity.** Defaults for new fields; existing rows after a migration; every contract field
-   round-trips (nothing dropped on update); idempotency for background work.
+7. **Side effects and data integrity.** Each new failure or rejection path states what happens to side
+   effects already on the path (charges, credits, quotas, counters, messages, writes). Defaults for new
+   fields; existing rows after a migration; every contract field round-trips (nothing dropped on update);
+   idempotency for background work.
 8. **Consistency.** Matches `packages/` schemas, ADRs, `DATA_MODEL.md` invariants, and the done specs it
    depends on. A change to existing behaviour carries a regression AC (write-spec §5b).
 9. **Testability.** Each AC maps to one test the behaviour budget allows (testing-standards TST-001) at the
