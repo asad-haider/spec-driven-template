@@ -32,6 +32,8 @@ The template enforces a few disciplines on the projects it generates, and it hol
    ```
 
    It checks skill/rule sizes, description length, domain-neutrality, and that every `.claude/skills` link resolves.
+   If you changed `scripts/autopilot/`, also run its tests:
+   `cd scripts/autopilot && python3 -m unittest discover -s tests -t .`
 
 2. Keep the change to one reviewable concern. Small, focused PRs get merged faster.
 3. Describe the *why* in the PR body (the PR template prompts you).

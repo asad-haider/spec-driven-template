@@ -67,10 +67,10 @@ are how you install them, what counts as one unit of work, and what they rely on
 | | This template | [Spec Kit](https://github.com/github/spec-kit) | [OpenSpec](https://github.com/Fission-AI/OpenSpec) | [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) | [Superpowers](https://github.com/obra/superpowers) |
 |---|---|---|---|---|---|
 | **Setup** | "Use this template", then one bash script | `uv tool install specify-cli` (Python 3.11+) | Install script, npm (Node 22.20+) or Homebrew | `npx bmad-method` (Node 22+, uv) or a plugin marketplace | Plugin, installed separately in each tool |
-| **Unit of work** | A slice: spec → implement → verify → commit | A feature: constitution, specify, plan, tasks, implement | A change folder: proposal, specs, design, tasks, then archive | Sized to the job, from a one-step build up to PRD, architecture and epics | Brainstorm → design → plan → subagent-run tasks |
+| **Unit of work** | A slice: spec → review → implement → verify → review → commit | A feature: constitution, specify, plan, tasks, implement | A change folder: proposal, specs, design, tasks, then archive | Sized to the job, from a one-step build up to PRD, architecture and epics | Brainstorm → design → plan → subagent-run tasks |
 | **Existing codebases** | `adopt-existing-project` writes baseline docs from the code; no retro-specs | Has a guide for existing projects | Designed for brownfield first | Supports greenfield and existing code | Works in any repo, since it's a plugin rather than a scaffold |
 | **Tools** | Tested: Claude Code, Codex, OpenCode. Should work in [other AGENTS.md + Agent Skills tools](#tool-support) | 40+ integrations | 30+ tools | Tools that support skills (Claude Code, Codex, Cursor, …) | 15+ harnesses |
-| **What keeps quality up** | Generated per-stack lint/type/test config, a one-test-per-behaviour rule, and runnable verification commands in every spec | A project constitution plus a converge step | Validate and verify commands for change specs | Specialist agents, plus an optional Test Architect module | Strict red-green TDD and review between tasks |
+| **What keeps quality up** | Generated per-stack lint/type/test config, a one-test-per-behaviour rule, runnable verification commands in every spec, and an independent spec and code review | A project constitution plus a converge step | Validate and verify commands for change specs | Specialist agents, plus an optional Test Architect module | Strict red-green TDD and review between tasks |
 | **Updates** | None. Your project is a copy, so later improvements have to be pulled in by hand | Upgrade through the CLI | Upgrade through the CLI | Through the installer | Plugin update |
 
 **Pick something else if:**
@@ -78,7 +78,8 @@ are how you install them, what counts as one unit of work, and what they rely on
 - you want a maintained CLI you can upgrade. Use Spec Kit or OpenSpec.
 - most of your work is changes to a large existing codebase. OpenSpec's change folders were built for that.
 - you're a team that wants PRDs, architecture and tickets shared across roles. That's BMAD's territory.
-- you want long autonomous runs with subagents and strict TDD. Superpowers does that well.
+- you want long autonomous runs driven by subagents inside one session, with strict TDD. Superpowers does that
+  well. This template's optional autopilot drives fresh CLI sessions from a script instead, and it is newer.
 
 **This template fits when** you're starting a project, or bringing one into a spec-driven setup, and you want
 the repo itself to hold the rules: the stack decision written down as an ADR, lint/test config generated for that
@@ -147,7 +148,7 @@ Windows); the driver's own tests run with `cd scripts/autopilot && python3 -m un
 
 ## How it works
 
-<img src=".github/assets/workflow.png" alt="Once per project: bootstrap or adopt, then setup-best-practices. Every slice: write-spec, implement, verify, sync-docs, commit." width="100%">
+<img src=".github/assets/workflow.png" alt="Once per project: bootstrap or adopt, then setup-best-practices. Every slice: write-spec, implement, verify, sync-docs, commit. The optional review-slice step reviews the spec before implementing and the code after verifying." width="100%">
 
 ```
 clone → sync-agent-skills → /bootstrap-project (or /adopt-existing-project) → /setup-best-practices → per-slice loop
