@@ -69,6 +69,21 @@ class VerdictTest(unittest.TestCase):
                     self.assertEqual(read_verdict(path, "USR-1"), expected)
             self.assertIsNone(read_verdict(Path(tmp) / "absent.md", "USR-1"))
 
+    def test_downgrades_a_pass_that_lists_a_blocking_finding(self):
+        cases = {
+            "Critical: 0 · Important: 1 · Minor: 0 · Not verified: 0\n": "FAIL",
+            "Critical: 0 · Important: 0 · Minor: 2 · Not verified: 0\n\n- [Critical] src/a.ts: x\n": "FAIL",
+            "Critical: 0 · Important: 0 · Minor: 1 · Not verified: 0\n\n- [Minor] src/a.ts: x\n": "PASS",
+            "Critical: 0 · Important: 0 · Minor: 0 · Not verified: 0\n\n- [Important] src/a.ts: x → ADDRESSED\n": "PASS",
+            "Critical: 0 · Important: 0 · Minor: 0 · Not verified: 0\n\n- [Important] src/a.ts: x → NOT ADDRESSED\n": "FAIL",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "verdict.md"
+            for findings, expected in cases.items():
+                path.write_text(f"- [Critical] earlier round → ADDRESSED\nreview-slice implementation USR-1: PASS\n{findings}")
+                with self.subTest(findings=findings):
+                    self.assertEqual(read_verdict(path, "USR-1"), expected)
+
 
 class BuildCommandTest(unittest.TestCase):
     def test_places_model_args_then_the_prompt(self):
