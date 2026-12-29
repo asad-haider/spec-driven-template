@@ -73,12 +73,16 @@ Three tiers, each at its own moment. Each check runs once per tree state; later 
   Verification block, which runs lint + type + the unit suite + the slice's new tests by name. The unit suite
   defines green; a project MAY swap it for its affected-tests command when the unit suite is slow.
 - [TST-083] Full gate (e2e, production build, slow integration, full suite): MUST run at epic or phase end,
-  before merge or release, in project acceptance, and in any slice that touches a full-gate trigger: shared
-  modules, build/test/lint config, dependencies, schemas or migrations, build-only or rendering-mode code paths.
+  before merge or release, in project acceptance, and in any slice that touches a full-gate trigger: build,
+  test, lint or CI config; dependencies or the lockfile; schemas, migrations or contracts; code that runs only
+  in the production build or another rendering mode (SSR, AOT, workers); shared code whose other consumers are
+  tested only by e2e or integration tests. Importing or editing a shared module is not a trigger by itself.
 - [TST-084] MUST keep e2e, production builds and the full suite out of the inner loop and out of slices that
   touch no full-gate trigger.
-- [TST-085] MUST cite a check that already passed on the current tree instead of re-running it. After a
-  further edit, re-run the tests covering the changed files, then the slice gate once.
+- [TST-085] MUST finish every edit (formatter and lint fixes, spec Status, living docs) before the slice gate,
+  and cite a check that already passed on the current tree instead of re-running it. An edit after the gate
+  re-runs only what it can affect: none for docs or status lines; the format/lint check for formatting; the
+  covering tests, then the slice gate once, for code.
 - [TST-086] MUST run agent-facing checks with quiet, fail-fast reporters and read the failure excerpt and
   summary; write full logs to a file when they are long.
 - [TST-087] MUST expose four named commands in the root `AGENTS.md` Build/test/lint section: one test file,

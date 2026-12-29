@@ -61,7 +61,9 @@ edit, plus the full gate when the slice touches a trigger, and walks the
   the changed files, then the slice gate once (TST-085).
 - Report: what changed, design decisions, the checks you ran WITH their output, what you skipped and why,
   known limitations, next backlog item. Never claim passing/done without the output.
-- Commit the verified slice. Do not start the next unless asked.
+- Commit the verified slice with the `Verified:` evidence block from `verify-slice` in the message body. If the
+  commit fails (a hook, missing git identity), report the error and stop; never bypass a hook.
+- Do not start the next slice unless asked.
 
 ## Red flags (stop and re-read)
 

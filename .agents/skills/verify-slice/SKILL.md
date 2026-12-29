@@ -13,11 +13,20 @@ completion without running it. Create a todo per step.
 Open the slice's spec — its Acceptance criteria and Verification commands blocks — and
 [definition-of-done.md](../../../.claude/rules/definition-of-done.md).
 
+## 1b. Sync status and docs first
+
+Do this before the gate, so the gate runs on the final tree. Stale status is the mistake that recurs most.
+Update everything that tracks progress: the slice's Status in its spec and its `docs/backlog/BACKLOG.md` row;
+the workstream index (multi-workstream: `docs/specs/<workstream>/README.md`); roadmap status if a phase
+advanced. Then run `sync-living-docs` so the durable facts are homed present-tense.
+
 ## 2. Run the slice gate once, capture, report
 
-This skill owns the slice gate (testing-standards TST-082). Run it after the last code edit, once:
+This skill owns the slice gate (testing-standards TST-082). Run the formatter and lint fixers first, so nothing
+changes after the gate (TST-085). Then run it once:
 1. The spec's Verification commands block (every command). It already carries lint + type + unit suite + the
-   slice's new tests; add only a stack check the block is missing.
+   slice's new tests; add only a stack check the block is missing. An older spec whose block holds full-gate
+   commands with no named trigger: run its slice-gate commands and report the rest as left to the full gate.
 2. The full gate, only when the slice touches a full-gate trigger (TST-083); otherwise report "full gate: not
    triggered".
 3. Contract re-validation: any emitted inter-component record validates against `packages/` schemas.
@@ -25,6 +34,15 @@ This skill owns the slice gate (testing-standards TST-082). Run it after the las
 Report each as PASS/FAIL with the output (failure excerpt + summary for long logs). A check you could not run is
 reported with the reason, never silently skipped, never assumed. A check that already passed on the current
 tree is cited, not re-run (TST-085). After a fix, re-run the tests covering the changed files, then this gate once.
+
+Record the evidence in the slice's commit message body so a reviewer in another session can read it:
+
+```
+Verified:
+- red: <test> failed: <failing line>      (one per new behaviour)
+- slice gate: <command> -> PASS (<n> tests)
+- full gate: not triggered | <trigger> -> PASS
+```
 
 ## 2b. Prove the slice is not empty
 
@@ -59,12 +77,6 @@ background work idempotent (run twice → no duplicates), no secrets staged, cod
 - All pass → state it plainly with the evidence; ready for `review-slice` (if used) and commit.
 - Anything fails → say so, show the failing output, fix it (if in scope) or surface it as a blocker. Do NOT
   report success.
-
-## 6. Sync status before committing
-
-Stale status is the mistake that recurs most. Update everything that tracks progress: the slice's Status in
-its spec and its `docs/backlog/BACKLOG.md` row; the workstream index (multi-workstream: `docs/specs/<workstream>/README.md`); roadmap status if a phase advanced.
-Then run `sync-living-docs` so the durable facts are homed present-tense.
 
 ## Red flags
 

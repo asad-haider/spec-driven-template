@@ -22,7 +22,8 @@ If this context wrote the artifact, hand the review to a subagent or a fresh ses
   [spec-standards](../../../.claude/rules/spec-standards.md) + [testing-standards](../../../.claude/rules/testing-standards.md).
   Not the writer's transcript.
 - **implementation mode:** the spec; `git diff <base>...HEAD`, where base is the parent of the slice's first
-  commit (`<first>^`; ask if unclear); the `verify-slice` evidence; the rules in `.claude/rules/` (coding,
+  commit (`<first>^`; ask if unclear); the `verify-slice` evidence (the `Verified:` block in the slice's
+  commit messages, `git log <base>..HEAD`, or a gate log you are given); the rules in `.claude/rules/` (coding,
   testing, stack). Read the diff once; open another file only to confirm a named risk, as deep as that risk
   needs and no wider. Read the implementer's report last, after
   forming your own view: claims are testimony, not evidence.
