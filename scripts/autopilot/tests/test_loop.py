@@ -128,6 +128,8 @@ class ReviewTest(LoopTestCase):
         self.run_loop({"A": {"spec-review": ["FAIL", "PASS"]}})
         self.assertEqual(self.status("A"), "done")
         self.assertIn("Revised after review.", (self.project.root / "docs/specs/A.md").read_text())
+        second_review = sorted((self.project.root / ".autopilot/runs").glob("*/A/spec-review-2.md"))[0]
+        self.assertIn("spec-review-1.md", second_review.read_text())
 
     def test_discards_reviewer_commits_and_ignores_that_verdict(self):
         self.run_loop({"A": {"code-review": ["commit_PASS", "PASS"]}})

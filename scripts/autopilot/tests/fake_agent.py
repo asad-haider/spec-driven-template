@@ -8,7 +8,7 @@ from pathlib import Path
 HANG_SECONDS = 30
 
 DEFAULT_ACTIONS = {"spec-review": "PASS", "code-review": "PASS", "acceptance": "[]"}
-HEADER_KEYS = ("STEP", "SLICE_ID", "SPEC", "VERDICT_FILE", "FLAG_FILE", "FINDINGS_FILE", "GAPS_FILE", "PARKED")
+HEADER_KEYS = ("STEP", "SLICE_ID", "SPEC", "VERDICT_FILE", "FLAG_FILE", "FINDINGS_FILE", "GAPS_FILE", "PARKED", "PREVIOUS_VERDICT")
 
 
 def main() -> int:
@@ -74,7 +74,8 @@ def _revise_spec(header: dict[str, str], action: str) -> None:
 def _write_verdict(header: dict[str, str], action: str) -> None:
     mode = "spec" if header["STEP"] == "spec-review" else "implementation"
     verdict = action.removeprefix("commit_")
-    Path(header["VERDICT_FILE"]).write_text(f"review-slice {mode} {header['SLICE_ID']}: {verdict}\n")
+    Path(header["VERDICT_FILE"]).write_text(
+        f"review-slice {mode} {header['SLICE_ID']}: {verdict}\nprevious: {header.get('PREVIOUS_VERDICT', '')}\n")
     if action.startswith("commit_"):
         Path("reviewer-edit.txt").write_text("a reviewer must not commit\n")
         _commit("chore: reviewer edit")

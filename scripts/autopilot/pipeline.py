@@ -72,9 +72,10 @@ class SlicePipeline:
 
     def _review_spec(self, subject: Subject) -> None:
         rounds = self.settings.caps.max_review_rounds
+        previous = "none"
         for round_number in range(1, rounds + 1):
             verdict_file = self.runner.new_file(subject, "spec-review")
-            verdict = self._review("spec_reviewer", "spec-review", subject, verdict_file, {})
+            verdict = self._review("spec_reviewer", "spec-review", subject, verdict_file, {"previous_verdict": previous})
             if verdict == PASS:
                 return
             if verdict == FLAG:
@@ -85,6 +86,7 @@ class SlicePipeline:
             if verdict == FAIL:
                 self.runner.attempt("writer", "spec-fix", subject, {"findings_file": str(verdict_file)})
                 self.git.commit_all(f"docs(spec): address review of {subject.id}")
+                previous = str(verdict_file)
 
     def _review_code(self, item: Slice, subject: Subject, base: str, gate_log: Path) -> None:
         rounds = self.settings.caps.max_review_rounds
