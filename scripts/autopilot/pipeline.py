@@ -163,7 +163,7 @@ class SlicePipeline:
         findings_file = self.runner.new_file(subject, "gate-findings")
         details = excerpt(gate.log_path) if gate.log_path else ""
         lines = ["# Driver gate failed", "", *[f"- {finding}" for finding in gate.findings], "", "```", details, "```"]
-        findings_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        findings_file.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
         return findings_file
 
     def _park(self, item: Slice, start: str, parked: Parked) -> None:

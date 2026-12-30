@@ -9,9 +9,9 @@ REPORT_COLUMNS = ("Slice", "Status", "Fix attempts", "Review rounds", "Notes")
 
 def append_attention(path: Path, slice_id: str, note: str, details: str) -> None:
     if not path.is_file():
-        path.write_text(ATTENTION_HEADER, encoding="utf-8")
+        path.write_text(ATTENTION_HEADER, encoding="utf-8", newline="\n")
     quoted = "".join(f"  > {line}\n" for line in details.strip().splitlines())
-    with path.open("a", encoding="utf-8") as handle:
+    with path.open("a", encoding="utf-8", newline="\n") as handle:
         handle.write(f"\n- {_timestamp()} **{slice_id}**: {note}\n{quoted}")
 
 
@@ -30,7 +30,7 @@ def write_report(path: Path, queue: Queue, stop_reason: str, run_id: str, steps:
         _row(*("---",) * len(REPORT_COLUMNS)),
         *rows,
     ]
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def _row(*cells) -> str:
